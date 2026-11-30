@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { contactContent } from "@/lib/content";
+import { businessInfo, contactContent } from "@/lib/content";
 import { ArrowUpRight } from "./BrandMark";
 import { CornerBrackets, Eyebrow, PageIntro, SectionHeading } from "./GridMarkers";
 import { MagneticButton } from "./MagneticButton";
@@ -50,7 +50,7 @@ export function ContactView() {
         setError(
           response.status === 429
             ? "Too many attempts. Please wait a little before trying again."
-            : "Your enquiry could not be submitted. Your details are still here. Please try again or email makeasyai@gmail.com."
+            : "Your enquiry could not be submitted. Your details are still here. Please try again or email info@makeasyai.dev."
         );
         return;
       }
@@ -61,7 +61,7 @@ export function ContactView() {
     } catch {
       setStatus("error");
       setError(
-        "We could not confirm submission. Your details are still here. Please check your connection before trying again, or email makeasyai@gmail.com."
+        "We could not confirm submission. Your details are still here. Please check your connection before trying again, or email info@makeasyai.dev."
       );
     } finally {
       window.clearTimeout(timeout);
@@ -96,7 +96,7 @@ export function ContactView() {
               question about the fit.
             </p>
 
-            <div>
+            <div className="space-y-4">
               <a
                 href={`mailto:${contactContent.email}`}
                 className="inline-flex items-center gap-4 border-b border-[#ff6320] pb-2 text-base font-medium text-[#f2f2f2] hover:text-[#ff6320] transition-colors"
@@ -104,6 +104,29 @@ export function ContactView() {
                 <span>{contactContent.email}</span>
                 <ArrowUpRight className="w-4 h-4 text-[#ff6320]" />
               </a>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={businessInfo.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="MakeasyAI on LinkedIn"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white/5 border border-white/15 font-mono text-xs uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={businessInfo.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="MakeasyAI on Instagram"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white/5 border border-white/15 font-mono text-xs uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
+                >
+                  <span>Instagram</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
 
             <p className="text-xs text-[#808080] leading-relaxed max-w-xs pt-2">

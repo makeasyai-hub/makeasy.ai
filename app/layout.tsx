@@ -32,8 +32,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "makeasyAI.io — Ready-built agents. Custom AI.",
-    template: "%s | makeasyAI.io",
+    default: "MakeasyAI — Ready-built agents. Custom AI.",
+    template: "%s | MakeasyAI",
   },
   description:
     "Explore team-built AI agents and custom AI development for your business.",

@@ -3,7 +3,7 @@ import { HomeView } from "@/components/HomeView";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Ready-built agents. Custom AI. | makeasyAI.io",
+    absolute: "Ready-built agents. Custom AI. | MakeasyAI",
   },
   description:
     "Ready-built AI agents and custom AI solutions designed around real business work, clear approvals, and thoughtful integration.",

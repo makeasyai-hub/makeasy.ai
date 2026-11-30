@@ -150,8 +150,8 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
             <div className="flex flex-wrap gap-3 pt-1">
               <MagneticButton
                 href={
-                  "mailto:makeasyai@gmail.com?subject=" +
-                  encodeURIComponent("Makeasy AI enquiry") +
+                  "mailto:info@makeasyai.dev?subject=" +
+                  encodeURIComponent("MakeasyAI enquiry") +
                   "&body=" +
                   encodeURIComponent(draft)
                 }

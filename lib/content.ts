@@ -348,7 +348,7 @@ export const homeContent = {
         "Explore the editorial direction for our news, trends and practical guides. Read complete sample articles without leaving Makeasy.",
     },
     cta: "Explore AI Updates",
-    note: "Original sample articles for design review. Current news sourcing and daily publishing are not connected.",
+    note: "Curated AI release updates, industry trends, and practical implementation guides.",
   },
   aboutTeaser: {
     label: "08 / MAKEASY AI",
@@ -588,7 +588,7 @@ export const contactContent = {
       "You don’t need a technical specification to get in touch. A clear description of the work and your desired outcome is enough to begin.",
   },
   formEndpoint: "https://formspree.io/f/xvkkdvep",
-  email: "makeasyai@gmail.com",
+  email: "info@makeasyai.dev",
   nextSteps: [
     {
       num: "01",
@@ -613,7 +613,7 @@ export const modalCopy = {
     eyebrow: "ABOUT THIS PREVIEW",
     title: "Your information",
     primary:
-      "When you submit the contact form, your name, email, optional company, selected interest and message are sent to Formspree for processing and storage, and an email notification is sent to makeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No analytics or payment service is connected. For questions about your enquiry or to request deletion, email makeasyai@gmail.com.",
+      "When you submit the contact form, your name, email, optional company, selected interest and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No analytics or payment service is connected. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
     secondary:
       "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
   },
@@ -628,11 +628,11 @@ export const modalCopy = {
 };
 
 export const businessInfo = {
-  brandName: "makeasyAI",
-  legalName: "[Legal business name]",
-  address: "[Address, Country]",
-  email: "makeasyai@gmail.com",
-  linkedinUrl: "https://www.linkedin.com",
+  brandName: "MakeasyAI",
+  legalName: "MakeasyAI",
+  email: "info@makeasyai.dev",
+  linkedinUrl: "https://www.linkedin.com/company/makeasyai/",
+  instagramUrl: "https://www.instagram.com/makeasyai?dmpr=MWN2M3d1eTUwY2p6ZQ==",
   effectiveDate: "[Effective date]",
 };
 
@@ -670,7 +670,7 @@ export const privacyPolicyContent = {
       id: "who-we-are",
       heading: "Who we are",
       paragraphs: [
-        `This website (makeasyAI.io) is operated by ${businessInfo.legalName}, registered at ${businessInfo.address}.`,
+        `This website is operated by ${businessInfo.legalName}.`,
         `If you have any questions about this Privacy Policy or how we handle your personal information, you can contact us at ${businessInfo.email}.`,
       ],
     },
@@ -759,7 +759,7 @@ export const termsContent = {
       id: "overview",
       heading: "Website scope & operator",
       paragraphs: [
-        `This website is operated by ${businessInfo.legalName} (${businessInfo.address}). Final Terms of Service copy is being prepared for public launch.`,
+        `This website is operated by ${businessInfo.legalName}. Final Terms of Service copy is being prepared for public launch.`,
         "By accessing this site, you agree to use its pages, interactive demos, and contact forms responsibly and lawfully.",
       ],
     },

@@ -34,7 +34,9 @@ export function HomeView() {
     return () => ctx.revert();
   }, []);
 
-  const featuredArticles = articles.slice(0, 6);
+  const featuredArticles = [...articles]
+    .sort((a, b) => (b.addedOn ?? "").localeCompare(a.addedOn ?? ""))
+    .slice(0, 6);
 
   return (
     <>

@@ -1,5 +1,35 @@
 [
   {
+    "slug": "daily-ai-guide-2026-11-30",
+    "title": "Prepare useful test examples without copying customer data — onboarding",
+    "intro": "Use realistic examples that preserve the shape of the problem without exposing private details. The guide explains how to apply that advice to a new starter asking for a policy that is not in the approved handbook, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Write representative examples",
+        "text": "List the common request types and create fictional examples that cover them. Include a few vague or incomplete requests to check when the system asks for clarification."
+      },
+      {
+        "heading": "Remove unnecessary identifiers",
+        "text": "Use invented names, account IDs and contact details. Keep the business rules that affect the answer."
+      },
+      {
+        "heading": "Record the expected result",
+        "text": "For each example, note what the assistant should answer, decline or hand off. Reuse these examples after changes to compare behavior."
+      },
+      {
+        "heading": "Check the examples before sharing",
+        "text": "Replace names, identifiers, and distinctive details with fictional values while keeping the shape of the task. Include difficult cases such as a missing field or contradictory instructions. Have a colleague check that the examples are safe to share and still test the intended behavior."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of a new starter asking for a policy that is not in the approved handbook. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-11-30",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "ai-news-amazon-decart-acquisition-2026-11-24",
     "title": "Amazon acquires Decart for $7.5 billion to accelerate Trainium chip push",
     "intro": "Amazon has agreed to acquire the technology and team behind Israeli startup Decart in a deal reported by Bloomberg to be worth $7.5 billion. The acquisition centres on the Decart Optimization Stack, software that allows AI models to run efficiently across Nvidia, Amazon, and Google hardware. The deal signals Amazon's intent to make its own Trainium chips commercially viable at scale, positioning the company more directly against Nvidia in the AI infrastructure market.",

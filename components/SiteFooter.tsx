@@ -38,7 +38,7 @@ export function SiteFooter() {
     <footer className="surface-carbon relative border-t border-white/10 pt-16 md:pt-24 pb-10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 pb-16">
-          {/* Left Column: Brand, Registered Details, Email & LinkedIn */}
+          {/* Left Column: Brand, Email & Social Links */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
               <BrandLogo light large />
@@ -51,28 +51,33 @@ export function SiteFooter() {
               </p>
             </div>
 
-            <div className="space-y-3 text-xs text-[#a6a6a6]">
-              <div className="font-mono">
-                {businessInfo.legalName}, {businessInfo.address}
-              </div>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={`mailto:${businessInfo.email}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
-                >
-                  {businessInfo.email}
-                </a>
-                <a
-                  href={businessInfo.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="makeasyAI on LinkedIn"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <a
+                href={`mailto:${businessInfo.email}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
+              >
+                {businessInfo.email}
+              </a>
+              <a
+                href={businessInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MakeasyAI on LinkedIn"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={businessInfo.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MakeasyAI on Instagram"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
+              >
+                <span>Instagram</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
 
@@ -165,7 +170,7 @@ export function SiteFooter() {
 
           <span>© 2026 {businessInfo.legalName}. All rights reserved.</span>
 
-          <span className="text-[#6d6d6d]">makeasyAI.io</span>
+          <span className="text-[#6d6d6d]">{businessInfo.legalName}</span>
         </div>
       </div>
     </footer>

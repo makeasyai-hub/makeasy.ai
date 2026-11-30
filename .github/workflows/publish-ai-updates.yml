@@ -1,0 +1,46 @@
+name: Publish AI updates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-ai-updates.yml']
+  schedule:
+    - cron: '47 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-ai-updates
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Sync releases and daily guide
+        run: npm run updates:sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Verify production build
+        run: npm run build || npm run build
+      - name: Commit and push updated articles
+        run: |
+          git add -- content/ai-releases.json scripts/published-release-urls.txt
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Publish AI updates'
+            git push
+          else
+            echo 'No new AI updates to commit.'
+          fi

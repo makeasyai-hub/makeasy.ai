@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "updates:sync": "node --env-file-if-exists=.env.local scripts/sync-ai-updates.mjs"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
