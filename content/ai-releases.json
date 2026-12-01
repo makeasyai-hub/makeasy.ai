@@ -1,5 +1,49 @@
 [
   {
+    "slug": "transformers-v5-24-1",
+    "addedOn": "2026-12-01",
+    "category": "AI NEWS",
+    "title": "Hugging Face Transformers v5.24.1 release update",
+    "intro": "Hugging Face has released version 5.24.1 of the Transformers library, addressing critical bugs for vLLM compatibility, distributed setups, and specific architectures like Llama4 and dory. This patch release affects developers working with advanced model deployments and distributed training workflows, ensuring smoother integration and stability. Users can now upgrade to resolve past key value visibility issues, checkpoint reading errors on PyTorch 2.9, and remote code backward compatibility glitches.",
+    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.24.1",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The upstream publisher Hugging Face has rolled out Transformers v5.24.1 to tackle several pressing bugs reported in previous iterations. This patch heavily targets vLLM integration by restoring modeling utilities, fixing remote code cache renaming backward compatibility, and properly exposing past key values within the MBartDecoderLayer forward signature. Additionally, the OmniASR audio encoder now supports padding masks kept directly on the CPU."
+      },
+      {
+        "heading": "",
+        "text": "Model-specific fixes are also a major focus of this update. A forward crash affecting Llama4 due to missing image outputs has been resolved, alongside a fix for the dory static cache. These adjustments prevent unexpected runtime interruptions during inference and training for these architectures."
+      },
+      {
+        "heading": "",
+        "text": "In the realm of distributed computing, the update permits expert parallelism alongside an empty tensor parallel plan dictionary. Furthermore, it rectifies issues with strided checkpoint reads on PyTorch 2.9. Developers and machine learning engineers relying on these configurations are encouraged to review the updated codebase and test the new patch within their respective environments."
+      }
+    ]
+  },
+  {
+    "slug": "ollama-v0-40-19",
+    "addedOn": "2026-12-01",
+    "category": "AI NEWS",
+    "title": "Ollama v0.40.19 release update",
+    "intro": "Ollama has released version 0.40.19, introducing faster short histories, compact history buffers, and an upgraded llama-server. This update benefits users running local language models by improving processing efficiency and response handling. Developers and power users should review these changes to optimize their local AI workflows.",
+    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The Ollama project has officially rolled out version v0.40.19, bringing several targeted performance improvements to its underlying architecture. Contributor updates focus heavily on refining how conversation histories and buffers are managed across different hardware runners."
+      },
+      {
+        "heading": "",
+        "text": "Key updates in this version include optimizations for inkling2 to deliver faster short histories, draft proposals, and conversation snapshots. Additionally, the mlxrunner component now features compact Engram history buffers, while the internal llama-server has been bumped to a newer version to ensure better overall stability and performance."
+      },
+      {
+        "heading": "",
+        "text": "Users and developers utilizing Ollama for local model execution are encouraged to update to v0.40.19 to take advantage of these efficiency gains. You can check the official GitHub repository for more details on the full changelog and implementation specifics."
+      }
+    ]
+  },
+  {
     "slug": "daily-ai-guide-2026-12-01",
     "title": "How to test an AI workflow before rolling it out — finance operations",
     "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to an invoice that appears to duplicate a previous submission, and what to check before trusting the result.",
