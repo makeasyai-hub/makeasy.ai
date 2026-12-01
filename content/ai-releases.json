@@ -1,5 +1,35 @@
 [
   {
+    "slug": "daily-ai-guide-2026-12-01",
+    "title": "How to test an AI workflow before rolling it out — finance operations",
+    "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to an invoice that appears to duplicate a previous submission, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Define a passing result",
+        "text": "Pick one task and write down what a good answer must include. For a support reply, that might mean answering the question, citing the correct policy, and avoiding promises the company cannot keep."
+      },
+      {
+        "heading": "Test the awkward cases",
+        "text": "Include ordinary requests, missing information and requests outside the workflow. Keep the expected outcomes beside the examples so you can compare changes consistently."
+      },
+      {
+        "heading": "Decide when to stop",
+        "text": "If the system repeatedly fails on consequential cases, narrow its role or send those cases for review before expanding the rollout."
+      },
+      {
+        "heading": "Make the test repeatable",
+        "text": "Save the expected answer and the reason it passes beside each example. Rerun the same cases after changing the model or instructions. Track failures by type so you can tell whether a change improved accuracy or simply moved the mistakes elsewhere."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of an invoice that appears to duplicate a previous submission. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-12-01",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "daily-ai-guide-2026-11-30",
     "title": "Prepare useful test examples without copying customer data — onboarding",
     "intro": "Use realistic examples that preserve the shape of the problem without exposing private details. The guide explains how to apply that advice to a new starter asking for a policy that is not in the approved handbook, and what to check before trusting the result.",
