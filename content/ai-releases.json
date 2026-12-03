@@ -1,5 +1,27 @@
 [
   {
+    "slug": "transformers-v5-25-1",
+    "addedOn": "2026-12-03",
+    "category": "AI NEWS",
+    "title": "Hugging Face Transformers v5.25.1 release update",
+    "intro": "Hugging Face has published the transformers v5.25.1 patch release, addressing tokenizer sanitization, tensor parallelism for Gemma 4, and kernel compatibility updates. This update directly affects developers utilizing advanced models and custom inference kernels, ensuring improved stability and correct behavior. Users can now review the latest fixes to optimize their model workflows and dependency integrations.",
+    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The publisher Hugging Face has rolled out transformers v5.25.1, introducing a focused batch of bug fixes and compatibility adjustments. This patch addresses diverse components across the library, including specific improvements to tokenizers, model architectures, and underlying computation kernels."
+      },
+      {
+        "heading": "",
+        "text": "Key updates in this version include honoring tokenizer-configured control-token sanitization within chat templates and resolving per-layer input issues for Gemma 4 under tensor parallelism. Additionally, the release adjusts kernel compatibilities, updating to mamba-ssm v6 and flash-attn4 v2 to streamline performance for high-throughput environments."
+      },
+      {
+        "heading": "",
+        "text": "Developers and engineers working with these specific models and tokenization pipelines are encouraged to inspect their current setups against this patch. You can check the complete commit history and compare changes directly through the official GitHub repository to verify how these updates impact your deployment."
+      }
+    ]
+  },
+  {
     "slug": "transformers-v5-24-1",
     "addedOn": "2026-12-01",
     "category": "AI NEWS",
