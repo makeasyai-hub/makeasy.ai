@@ -1,5 +1,27 @@
 [
   {
+    "slug": "ollama-v0-40-21",
+    "addedOn": "2026-12-05",
+    "category": "AI NEWS",
+    "title": "Ollama v0.40.21 release update",
+    "intro": "Ollama has released version 0.40.21, introducing support for Alibaba's new Qwen4-35B-A3B model alongside underlying build and dependency improvements. This update affects users leveraging CUDA acceleration and running the latest large language models locally. The release matters because it expands model accessibility and refines hardware preset configurations.",
+    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The publisher Ollama has rolled out version 0.40.21, highlighted by the availability of Alibaba's new Qwen4-35B-A3B model. This addition allows local AI practitioners to easily download and run this newly supported architecture directly through their preferred workflows."
+      },
+      {
+        "heading": "",
+        "text": "Alongside the model integration, the update includes notable technical refinements. Developers have added the sm120 preset to CUDA Windows-on-Arm configurations, and the underlying llama.cpp library has been bumped to version b12973 to ensure improved stability and performance."
+      },
+      {
+        "heading": "",
+        "text": "Additionally, documentation for the show API has been updated to properly detail the licenses field. Users and developers running Ollama can check out the latest version to try the Qwen4-35B-A3B model and benefit from the recent CUDA preset enhancements."
+      }
+    ]
+  },
+  {
     "slug": "transformers-v5-26-0",
     "addedOn": "2026-12-04",
     "category": "AI NEWS",
