@@ -1,5 +1,35 @@
 [
   {
+    "slug": "daily-ai-guide-2026-12-06",
+    "title": "Where to put approvals in an AI workflow — project delivery",
+    "intro": "Decide which actions can run automatically and which need a person to confirm. The guide explains how to apply that advice to a meeting transcript with an action item but no owner, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Separate reading from acting",
+        "text": "Drafting a response and sending it are different actions. Start by giving the system only the access needed to prepare a draft."
+      },
+      {
+        "heading": "Show the reviewer what matters",
+        "text": "Before an action runs, show the proposed change, who it affects and what evidence supports it. Give the reviewer a clear way to reject or edit it."
+      },
+      {
+        "heading": "Plan for mistakes",
+        "text": "Decide who can pause the workflow and how to recover if a wrong action gets through."
+      },
+      {
+        "heading": "Test the approval boundary",
+        "text": "Run one request with complete information, one with a missing detail, and one that exceeds the assistant’s authority. The first can be prepared for review, the second needs clarification, and the third must stay pending until an authorized person decides."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of a meeting transcript with an action item but no owner. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-12-06",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "ollama-v0-40-21",
     "addedOn": "2026-12-05",
     "category": "AI NEWS",
