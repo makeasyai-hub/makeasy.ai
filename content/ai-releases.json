@@ -1,5 +1,35 @@
 [
   {
+    "slug": "daily-ai-guide-2026-12-07",
+    "title": "How to check an AI answer against its sources — project delivery",
+    "intro": "A source link is a starting point. Check that the linked material supports the specific claim. The guide explains how to apply that advice to a meeting transcript with an action item but no owner, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Start with the important claims",
+        "text": "Check dates, numbers and product limitations first. Open the original source and look for the exact scope of each claim."
+      },
+      {
+        "heading": "Keep qualifiers intact",
+        "text": "If a result applies to one model, plan or platform, say so. Avoid turning a narrow example into a general claim."
+      },
+      {
+        "heading": "Leave out unsupported details",
+        "text": "If the evidence does not answer a question, say what is unknown or remove the claim before sharing the answer."
+      },
+      {
+        "heading": "Record what the source actually says",
+        "text": "For each claim that could change a decision, note the source, the supporting passage, and any limits on where it applies. If sources disagree, explain the disagreement and leave the claim unresolved until you have stronger evidence."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of a meeting transcript with an action item but no owner. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-12-07",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "daily-ai-guide-2026-12-06",
     "title": "Where to put approvals in an AI workflow — project delivery",
     "intro": "Decide which actions can run automatically and which need a person to confirm. The guide explains how to apply that advice to a meeting transcript with an action item but no owner, and what to check before trusting the result.",
