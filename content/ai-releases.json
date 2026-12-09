@@ -1,5 +1,28 @@
 [
   {
+    "slug": "transformers-v5-27-0",
+    "addedOn": "2026-12-09",
+    "category": "AI NEWS",
+    "title": "Hugging Face Transformers v5.27.0 release update",
+    "intro": "Hugging Face has released Transformers v5.27.0, introducing the Cohere ASR v2 speech recognition model alongside essential kernel updates and breaking changes. This release affects developers working with audio transcription, mixture-of-experts models, and specific hardware backends like CPU and XPU. Users should review the breaking naming changes and test their workloads against the updated dependency requirements.",
+    "image": "https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=800&q=80&fit=crop&auto=format",
+    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The latest release of Hugging Face Transformers brings the integration of Cohere ASR v2, a new Conformer encoder-decoder speech recognition model available in 2.15B and 0.45B nano sizes. It supports 14 languages, optional language detection, and word-level timestamps. Developers utilizing speech pipelines can now leverage its advanced features for long-audio chunking and precise transcription."
+      },
+      {
+        "heading": "",
+        "text": "Alongside the new model addition, version 5.27.0 includes critical kernel updates. The release restores the MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU architectures, resolving previous CPU crashes and XPU performance slowdowns tied to Triton-only paths. Furthermore, hub kernel initialization issues when using integer device indices in device_map have been corrected, alongside test fixes for liquid_codec kernels."
+      },
+      {
+        "heading": "",
+        "text": "Several breaking changes accompany this update, including naming adjustments for Granite docling v2 and modifications to Flash Attention mask overlay handling. Experts implementation now defaults to an automatic selection strategy between batched_mm and grouped_mm during forward passes. Developers upgrading to v5.27.0 are encouraged to check the migration guides and test their specific model configurations to ensure compatibility."
+      }
+    ]
+  },
+  {
     "slug": "daily-ai-guide-2026-12-09",
     "title": "How to test an AI workflow before rolling it out — data operations",
     "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to a spreadsheet import with inconsistent date formats, and what to check before trusting the result.",
