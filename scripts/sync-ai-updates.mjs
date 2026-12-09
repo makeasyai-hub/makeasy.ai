@@ -24,6 +24,32 @@ if (process.argv[2] === "--fixture" && !fixture) {
   throw new Error("Supply a fixture JSON path.");
 }
 
+const articleImages = [
+  "https://images.unsplash.com/photo-1757466762489-52fea38071ad?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1591381287254-b3349c60bf9b?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1771054243991-e7b2d194ac96?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1734597949889-f8e2ec87c8ea?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1542744094-24638eff58bb?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1758762641372-e3b52bf061d4?w=800&q=80&fit=crop&auto=format",
+  "https://images.unsplash.com/photo-1787839227786-17f3149942a5?w=800&q=80&fit=crop&auto=format",
+];
+
+function pickImage(slug) {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) {
+    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  }
+  return articleImages[hash % articleImages.length];
+}
+
 const sources = [
   {
     name: "Ollama",
@@ -198,6 +224,7 @@ async function sync(source) {
     category: "AI NEWS",
     title: draft.title.trim(),
     intro: draft.summary.trim(),
+    image: pickImage(slug),
     sourceUrl: draft.sourceUrl,
     ...(typeof videoId === "string" && /^[A-Za-z0-9_-]{11}$/.test(videoId)
       ? { videoId }
@@ -215,16 +242,13 @@ async function sync(source) {
 
 function expireArticles() {
   const entries = read(catalog);
-  const cutoff = Date.parse(today()) - 21 * dayMs;
-  const minKeep = 10;
-  if (entries.length <= minKeep) return;
+  const cutoff = Date.parse(today()) - 7 * dayMs;
 
   const kept = [];
   const expired = [];
   for (const entry of entries) {
-    const isAuto = Boolean(entry.dailyGuide || entry.sourceUrl);
-    const oldEnough = entry.addedOn && Date.parse(entry.addedOn) <= cutoff;
-    if (isAuto && oldEnough && entries.length - expired.length > minKeep) {
+    const oldEnough = !entry.addedOn || Date.parse(entry.addedOn) <= cutoff;
+    if (oldEnough) {
       expired.push(entry);
     } else {
       kept.push(entry);
@@ -282,11 +306,13 @@ function addDailyGuide() {
   const guide = guides[day % guides.length];
   const [area, scenario] =
     examples[Math.floor(day / guides.length) % examples.length];
+  const slug = "daily-ai-guide-" + date;
   saveArticle(
     {
       ...guide,
-      slug: "daily-ai-guide-" + date,
+      slug,
       addedOn: date,
+      image: pickImage(slug),
       title: guide.title + " — " + area,
       intro:
         guide.intro +

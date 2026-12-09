@@ -110,6 +110,8 @@ const staticArticles: Article[] = [
     title: "A new AI release. What should your business ask?",
     intro:
       "A launch demo tells you what a tool can do in ideal conditions. This guide shows how to test it against your own tasks, check its costs and data requirements, and decide whether it is ready for a small rollout.",
+    image:
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format",
     body: [
       {
         heading: "Start with the job",
@@ -135,6 +137,8 @@ const staticArticles: Article[] = [
     title: "From a helpful answer to a useful next step.",
     intro:
       "An assistant can look up a policy, draft a reply, or hand a request to a colleague. Learn how to map those steps, give each integration only the access it needs, and decide when a person should take over.",
+    image:
+      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80&fit=crop&auto=format",
     body: [
       {
         heading: "Map the handoffs",
@@ -160,6 +164,8 @@ const staticArticles: Article[] = [
     title: "Your first AI project starts with one clear problem.",
     intro:
       "Start with one repeatable task your team already understands. This guide walks you through choosing a useful outcome, preparing approved examples, and testing a small pilot before expanding it.",
+    image:
+      "https://images.unsplash.com/photo-1758762641372-e3b52bf061d4?w=800&q=80&fit=crop&auto=format",
     body: [
       {
         heading: "Choose a repeatable task",

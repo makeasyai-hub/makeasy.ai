@@ -1,5 +1,36 @@
 [
   {
+    "slug": "daily-ai-guide-2026-12-09",
+    "title": "How to test an AI workflow before rolling it out — data operations",
+    "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to a spreadsheet import with inconsistent date formats, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Define a passing result",
+        "text": "Pick one task and write down what a good answer must include. For a support reply, that might mean answering the question, citing the correct policy, and avoiding promises the company cannot keep."
+      },
+      {
+        "heading": "Test the awkward cases",
+        "text": "Include ordinary requests, missing information and requests outside the workflow. Keep the expected outcomes beside the examples so you can compare changes consistently."
+      },
+      {
+        "heading": "Decide when to stop",
+        "text": "If the system repeatedly fails on consequential cases, narrow its role or send those cases for review before expanding the rollout."
+      },
+      {
+        "heading": "Make the test repeatable",
+        "text": "Save the expected answer and the reason it passes beside each example. Rerun the same cases after changing the model or instructions. Track failures by type so you can tell whether a change improved accuracy or simply moved the mistakes elsewhere."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of a spreadsheet import with inconsistent date formats. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-12-09",
+    "image": "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=80&fit=crop&auto=format",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "daily-ai-guide-2026-12-08",
     "title": "Prepare useful test examples without copying customer data — project delivery",
     "intro": "Use realistic examples that preserve the shape of the problem without exposing private details. The guide explains how to apply that advice to a meeting transcript with an action item but no owner, and what to check before trusting the result.",
@@ -27,7 +58,8 @@
     ],
     "addedOn": "2026-12-08",
     "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
+    "dailyGuide": true,
+    "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80&fit=crop&auto=format"
   },
   {
     "slug": "daily-ai-guide-2026-12-07",
@@ -57,7 +89,8 @@
     ],
     "addedOn": "2026-12-07",
     "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
+    "dailyGuide": true,
+    "image": "https://images.unsplash.com/photo-1734597949889-f8e2ec87c8ea?w=800&q=80&fit=crop&auto=format"
   },
   {
     "slug": "daily-ai-guide-2026-12-06",
@@ -87,7 +120,8 @@
     ],
     "addedOn": "2026-12-06",
     "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
+    "dailyGuide": true,
+    "image": "https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=800&q=80&fit=crop&auto=format"
   },
   {
     "slug": "ollama-v0-40-21",
@@ -109,7 +143,8 @@
         "heading": "",
         "text": "Additionally, documentation for the show API has been updated to properly detail the licenses field. Users and developers running Ollama can check out the latest version to try the Qwen4-35B-A3B model and benefit from the recent CUDA preset enhancements."
       }
-    ]
+    ],
+    "image": "https://images.unsplash.com/photo-1734597949889-f8e2ec87c8ea?w=800&q=80&fit=crop&auto=format"
   },
   {
     "slug": "transformers-v5-26-0",
@@ -131,7 +166,8 @@
         "heading": "",
         "text": "Bug fixes span across continuous batching, tensor parallelism, and OpenVINO exporter routines, ensuring smoother execution and deployment. Developers are encouraged to review the updated model documentation and repository notes to adopt the new features and verify compatibility within their production pipelines."
       }
-    ]
+    ],
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format"
   },
   {
     "slug": "ollama-v0-40-20",
@@ -153,7 +189,8 @@
         "heading": "",
         "text": "Users working with local AI models are encouraged to review the updated dependencies and try the new model options. Developers running Apple hardware can immediately test Molmo 3 or check multiple licenses using updated utility commands."
       }
-    ]
+    ],
+    "image": "https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=800&q=80&fit=crop&auto=format"
   },
   {
     "slug": "transformers-v5-25-1",
@@ -175,553 +212,7 @@
         "heading": "",
         "text": "Developers and engineers working with these specific models and tokenization pipelines are encouraged to inspect their current setups against this patch. You can check the complete commit history and compare changes directly through the official GitHub repository to verify how these updates impact your deployment."
       }
-    ]
-  },
-  {
-    "slug": "transformers-v5-24-1",
-    "addedOn": "2026-12-01",
-    "category": "AI NEWS",
-    "title": "Hugging Face Transformers v5.24.1 release update",
-    "intro": "Hugging Face has released version 5.24.1 of the Transformers library, addressing critical bugs for vLLM compatibility, distributed setups, and specific architectures like Llama4 and dory. This patch release affects developers working with advanced model deployments and distributed training workflows, ensuring smoother integration and stability. Users can now upgrade to resolve past key value visibility issues, checkpoint reading errors on PyTorch 2.9, and remote code backward compatibility glitches.",
-    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.24.1",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The upstream publisher Hugging Face has rolled out Transformers v5.24.1 to tackle several pressing bugs reported in previous iterations. This patch heavily targets vLLM integration by restoring modeling utilities, fixing remote code cache renaming backward compatibility, and properly exposing past key values within the MBartDecoderLayer forward signature. Additionally, the OmniASR audio encoder now supports padding masks kept directly on the CPU."
-      },
-      {
-        "heading": "",
-        "text": "Model-specific fixes are also a major focus of this update. A forward crash affecting Llama4 due to missing image outputs has been resolved, alongside a fix for the dory static cache. These adjustments prevent unexpected runtime interruptions during inference and training for these architectures."
-      },
-      {
-        "heading": "",
-        "text": "In the realm of distributed computing, the update permits expert parallelism alongside an empty tensor parallel plan dictionary. Furthermore, it rectifies issues with strided checkpoint reads on PyTorch 2.9. Developers and machine learning engineers relying on these configurations are encouraged to review the updated codebase and test the new patch within their respective environments."
-      }
-    ]
-  },
-  {
-    "slug": "ollama-v0-40-19",
-    "addedOn": "2026-12-01",
-    "category": "AI NEWS",
-    "title": "Ollama v0.40.19 release update",
-    "intro": "Ollama has released version 0.40.19, introducing faster short histories, compact history buffers, and an upgraded llama-server. This update benefits users running local language models by improving processing efficiency and response handling. Developers and power users should review these changes to optimize their local AI workflows.",
-    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The Ollama project has officially rolled out version v0.40.19, bringing several targeted performance improvements to its underlying architecture. Contributor updates focus heavily on refining how conversation histories and buffers are managed across different hardware runners."
-      },
-      {
-        "heading": "",
-        "text": "Key updates in this version include optimizations for inkling2 to deliver faster short histories, draft proposals, and conversation snapshots. Additionally, the mlxrunner component now features compact Engram history buffers, while the internal llama-server has been bumped to a newer version to ensure better overall stability and performance."
-      },
-      {
-        "heading": "",
-        "text": "Users and developers utilizing Ollama for local model execution are encouraged to update to v0.40.19 to take advantage of these efficiency gains. You can check the official GitHub repository for more details on the full changelog and implementation specifics."
-      }
-    ]
-  },
-  {
-    "slug": "daily-ai-guide-2026-12-01",
-    "title": "How to test an AI workflow before rolling it out — finance operations",
-    "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to an invoice that appears to duplicate a previous submission, and what to check before trusting the result.",
-    "body": [
-      {
-        "heading": "Define a passing result",
-        "text": "Pick one task and write down what a good answer must include. For a support reply, that might mean answering the question, citing the correct policy, and avoiding promises the company cannot keep."
-      },
-      {
-        "heading": "Test the awkward cases",
-        "text": "Include ordinary requests, missing information and requests outside the workflow. Keep the expected outcomes beside the examples so you can compare changes consistently."
-      },
-      {
-        "heading": "Decide when to stop",
-        "text": "If the system repeatedly fails on consequential cases, narrow its role or send those cases for review before expanding the rollout."
-      },
-      {
-        "heading": "Make the test repeatable",
-        "text": "Save the expected answer and the reason it passes beside each example. Rerun the same cases after changing the model or instructions. Track failures by type so you can tell whether a change improved accuracy or simply moved the mistakes elsewhere."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of an invoice that appears to duplicate a previous submission. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
     ],
-    "addedOn": "2026-12-01",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
-  },
-  {
-    "slug": "daily-ai-guide-2026-11-30",
-    "title": "Prepare useful test examples without copying customer data — onboarding",
-    "intro": "Use realistic examples that preserve the shape of the problem without exposing private details. The guide explains how to apply that advice to a new starter asking for a policy that is not in the approved handbook, and what to check before trusting the result.",
-    "body": [
-      {
-        "heading": "Write representative examples",
-        "text": "List the common request types and create fictional examples that cover them. Include a few vague or incomplete requests to check when the system asks for clarification."
-      },
-      {
-        "heading": "Remove unnecessary identifiers",
-        "text": "Use invented names, account IDs and contact details. Keep the business rules that affect the answer."
-      },
-      {
-        "heading": "Record the expected result",
-        "text": "For each example, note what the assistant should answer, decline or hand off. Reuse these examples after changes to compare behavior."
-      },
-      {
-        "heading": "Check the examples before sharing",
-        "text": "Replace names, identifiers, and distinctive details with fictional values while keeping the shape of the task. Include difficult cases such as a missing field or contradictory instructions. Have a colleague check that the examples are safe to share and still test the intended behavior."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of a new starter asking for a policy that is not in the approved handbook. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
-    ],
-    "addedOn": "2026-11-30",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
-  },
-  {
-    "slug": "ai-news-amazon-decart-acquisition-2026-11-24",
-    "title": "Amazon acquires Decart for $7.5 billion to accelerate Trainium chip push",
-    "intro": "Amazon has agreed to acquire the technology and team behind Israeli startup Decart in a deal reported by Bloomberg to be worth $7.5 billion. The acquisition centres on the Decart Optimization Stack, software that allows AI models to run efficiently across Nvidia, Amazon, and Google hardware. The deal signals Amazon's intent to make its own Trainium chips commercially viable at scale, positioning the company more directly against Nvidia in the AI infrastructure market.",
-    "image": "https://images.unsplash.com/photo-1757466762489-52fea38071ad?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What the Decart Optimization Stack does",
-        "text": "The Decart Optimization Stack (DOS) is software that enables AI models to run efficiently across different chip architectures, including Nvidia GPUs and Amazon's own Trainium chips. Decart is also known for Oasis 3, a real-time interactive world model, and AI video generation tools, but it is DOS that Amazon is specifically acquiring. Amazon SVP Peter DeSantis stated that every leap forward in AI starts with getting more out of every chip, indicating that the software layer is the core of the deal."
-      },
-      {
-        "heading": "Why Amazon is making this move now",
-        "text": "Amazon has so far used its Trainium chips exclusively in its own data centres. The company is preparing to sell Trainium to external customers as a commercial alternative to Nvidia hardware. Without a mature software ecosystem, adoption of a new chip architecture by enterprise customers is slow. Acquiring DOS and Decart's engineering team gives Amazon a ready-built optimisation layer it can offer alongside Trainium rather than asking customers to develop one themselves."
-      },
-      {
-        "heading": "What the deal means for the AI chip market",
-        "text": "Nvidia has been the default hardware choice for AI training and inference, backed by its established CUDA software ecosystem. Amazon entering the merchant chip market with dedicated optimisation software gives large cloud customers a potential second supplier. For companies running intensive AI workloads, additional competition at the chip layer could increase negotiating power and reduce hardware costs over time, though no pricing commitments have been made public."
-      },
-      {
-        "heading": "What businesses running AI infrastructure should watch",
-        "text": "The acquisition does not create an immediate alternative to Nvidia hardware. Amazon has not stated a date for external Trainium availability or confirmed which model frameworks DOS will support at launch. Businesses planning AI infrastructure investments over the next 12 to 18 months should monitor AWS announcements on Trainium commercial availability. Those with significant Nvidia commitments should also evaluate whether a second supplier option, once available, warrants renegotiating existing hardware agreements."
-      }
-    ],
-    "addedOn": "2026-11-24",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-news-google-search-ai-mode-drive-wallet-2026-11-24",
-    "title": "Google Search AI Mode now reads Drive and Wallet for personalised answers",
-    "intro": "Google has expanded its Personal Intelligence feature in Search's AI Mode to include Google Drive and Google Wallet, allowing AI-generated answers to draw on a user's own documents, spreadsheets, and financial account data. The update adds to existing connections with Gmail, Google Calendar, and Google Photos. All integrations are opt-in, and Google states that AI Mode can read Wallet information but cannot move or manage money.",
-    "image": "https://images.unsplash.com/photo-1591381287254-b3349c60bf9b?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What the Drive and Wallet connections do",
-        "text": "Connecting Google Drive allows AI Mode to reference a user's own documents and spreadsheets when generating responses, with Google citing tax-season planning as an example. The Google Wallet integration lets AI Mode surface information about financial goals, everyday spending, and credit card rewards. A Personalization icon, described as coming soon, will appear beneath AI responses to show which context was used to generate each answer."
-      },
-      {
-        "heading": "How context now carries between Gemini and AI Mode",
-        "text": "Context will carry between the Gemini app and Search's AI Mode, meaning a conversation started in one continues meaningfully in the other without users having to repeat themselves. AI Overviews and AI Mode will also use a user's recent search context to tailor answers across sessions. These changes move Google's AI closer to a persistent assistant that tracks conversations and preferences across its product suite rather than treating each query as independent."
-      },
-      {
-        "heading": "What this means for organisations on Google Workspace",
-        "text": "Employees using Google Workspace can now connect their work Drive accounts to Search AI Mode, raising data governance questions about which documents may inform AI-generated answers. IT and security teams should determine whether connecting work accounts to this feature aligns with their data-handling policies and communicate clearly to employees what the opt-in entails. Google does not indicate whether Drive connections distinguish between personal and shared organisation files when generating responses."
-      },
-      {
-        "heading": "Why Google's data breadth is a structural advantage",
-        "text": "The depth of integration Google can achieve across Search, Drive, Gmail, Calendar, and Wallet is not easily matched by AI assistants from other vendors. For businesses evaluating AI productivity tools, Google's assistant layer now draws on the same data estate employees already use daily. Whether that is a reason to deepen Google adoption or to maintain data in separate systems to limit dependency is a decision that depends on existing vendor commitments and an organisation's risk appetite around data centralisation."
-      }
-    ],
-    "addedOn": "2026-11-24",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-news-openai-perplexity-ai-limits-2026-11-23",
-    "title": "OpenAI chief scientist proposes a shared metric to co-ordinate AI safety limits",
-    "intro": "OpenAI chief scientist Jakub Pachocki published a post on 22 November proposing that the AI industry adopt a shared benchmark called perplexity to co-ordinate voluntary limits on model development. Sam Altman described the post as the most important thing OpenAI has published in a while. The proposal is the clearest signal yet that leading labs are moving from internal safety frameworks to the idea of co-ordinated industry thresholds — a shift with direct implications for how AI regulation may evolve.",
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What perplexity is and why Pachocki chose it",
-        "text": "Perplexity measures how well a language model predicts the next token in a sequence; a lower score indicates more accurate predictions and, in practice, more capable models. Pachocki argues that unlike capability benchmarks — which are designed for a specific task and become outdated as models surpass them — perplexity has remained informative across successive generations of OpenAI models from GPT-3.5 onwards. His post includes a chart showing perplexity falling steadily across OpenAI model releases, and he proposes it as a basis for a shared general-intelligence benchmark that rival labs could use."
-      },
-      {
-        "heading": "What capability thresholds the post identifies",
-        "text": "Pachocki notes that once model losses fell below 0.8, transformative capabilities appeared in fields including cybersecurity and mathematics. The post proposes that AI companies commit not to exceed a perplexity threshold until the industry has achieved a concrete milestone in its ability to understand and monitor AI behaviour. The post does not name a specific cap or a specific monitoring milestone, leaving those as open questions for industry discussion rather than setting firm numbers."
-      },
-      {
-        "heading": "How the proposal fits into a broader safety push",
-        "text": "The post follows Anthropic chief executive Dario Amodei's call for common safety standards and limits on the rate of unchecked AI progress, which Altman and Elon Musk reportedly endorsed. A former researcher who worked at both OpenAI and Anthropic said in September 2026 that the companies were gambling with public safety. Pachocki's post is an attempt to supply a concrete, measurable basis for the kind of voluntary co-ordination those earlier statements described in general terms."
-      },
-      {
-        "heading": "What this means for businesses that deploy AI",
-        "text": "If a voluntary threshold gains traction, the most capable frontier models available through commercial APIs would stop advancing until monitoring conditions are met, potentially stabilising the capabilities businesses can access but also constraining the pace of product improvement. For enterprise buyers, the more immediate implication is that the leading AI labs are now openly discussing capability ceilings, which will feature in regulatory debates in the US and EU over the next 12 months. Procurement decisions and AI roadmaps that assume unlimited model progression should be revisited in light of that."
-      }
-    ],
-    "addedOn": "2026-11-23",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-news-governors-federal-ai-framework-2026-11-23",
-    "title": "US governors urge Congress to set federal AI rules without overriding state laws",
-    "intro": "The National Governors Association published a set of principles on 22 November calling for a federal AI regulatory framework that keeps state authority intact. Maryland Governor Wes Moore, who chairs the NGA, stated that humans must stay in control of AI, while Indiana Governor Mike Braun said the principles strike the right balance between innovation and public protection. The intervention arrives as a new Congress prepares to take office in January 2027 and as individual states begin enforcing their own AI laws.",
-    "image": "https://images.unsplash.com/photo-1771054243991-e7b2d194ac96?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What the NGA principles call for",
-        "text": "The NGA principles call for a national approach to AI regulation under which the federal government addresses national and international risks, while states retain the ability to govern AI use within their own areas of responsibility. The principles specify that rules should promote innovation, protect the public, and support workers, and should not favour large companies or exclude smaller ones from the market. The NGA describes the goal as a shared national approach rather than a uniform federal override of state legislation."
-      },
-      {
-        "heading": "Why states are moving now",
-        "text": "New York's RAISE Act, a frontier AI safety law, is due to take effect on 1 January 2027. California Attorney General Rob Bonta has filed a lawsuit against OpenAI over alleged safety failures; OpenAI has disputed the claims. The NGA's statement arrives as individual states have already begun legislating and enforcing AI rules, creating a patchwork that the governors argue needs a federal complement without being superseded by one."
-      },
-      {
-        "heading": "What the federal-state tension means for AI policy",
-        "text": "The NGA is positioning ahead of the new Congress, which takes office in January 2027. Its stance — federal rules plus preserved state authority — contrasts with proposals from some technology industry groups that favour federal preemption of state laws, which would limit the ability of states such as New York and California to enforce their own standards. Whether Congress acts and in what form will determine whether companies face a single national standard or a continued mix of state regimes."
-      },
-      {
-        "heading": "What businesses with US operations should consider",
-        "text": "Companies using or developing AI in the United States face compliance decisions now, before any federal framework is settled. New York's RAISE Act and California's legal action against OpenAI indicate that state-level enforcement is active, not theoretical. Businesses should map which state AI laws apply to their operations and products, and monitor federal legislative activity from January 2027 onwards. Building compliance programmes around existing state rules is currently the more reliable approach than waiting for a federal standard."
-      }
-    ],
-    "addedOn": "2026-11-23",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-news-signal-ai-surveillance-screenshots-2026-11-22",
-    "title": "Signal restricts mobile screenshots over AI surveillance risk",
-    "intro": "Signal has restricted screenshot functionality in its Android and iOS apps, citing what the company’s president describes as an “existential threat” from AI agents built into major operating systems. The move follows an earlier screenshot block applied to Signal’s Windows app and extends the same protection to mobile users. For businesses that rely on Signal for secure internal communications, the change alters default screenshot behaviour on the platforms most employees use.",
-    "image": "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What Signal announced and why",
-        "text": "Signal announced the mobile screenshot restrictions in a blog post on 20 November 2026. Meredith Whittaker, Signal’s president, stated that operating systems from Microsoft, Google, and Apple now give AI agents the ability to scan what is displayed on-screen, capturing and potentially storing the content in databases outside Signal’s control. Because Signal cannot guarantee that OS-level AI will not intercept what appears on a user’s screen, it has restricted screenshots by default on Android and iOS."
-      },
-      {
-        "heading": "How operating system AI agents create the problem",
-        "text": "Features such as Microsoft’s Recall, Google’s AI-powered Android capabilities, and Apple’s Apple Intelligence can access on-screen content at the operating system level. Once that data is captured, it may be stored locally or transmitted to a connected service, and Signal has no visibility into or control over that process. Whittaker described the restriction as an incomplete measure, noting it does not address every mechanism by which AI agents could reach application data."
-      },
-      {
-        "heading": "What the restriction means in practice",
-        "text": "Users who attempt to screenshot a Signal conversation on Android or iOS will now find the function blocked by default. The restriction can be disabled in Signal’s settings, but Whittaker said doing so would break Signal’s privacy guarantees. The change applies to new and existing installations once updated and does not affect the content of conversations themselves, only the ability to capture them via a screenshot."
-      },
-      {
-        "heading": "What businesses using Signal should consider",
-        "text": "Companies that have included Signal in their secure communications policy should update internal guidance to reflect the new screenshot restrictions. More broadly, the move illustrates a wider tension between OS-level AI features and application-layer privacy controls. Businesses deploying devices with Recall, Apple Intelligence, or similar capabilities enabled should review what data those features can access across all applications, not only Signal."
-      }
-    ],
-    "addedOn": "2026-11-22",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-news-ai-corporate-espionage-risk-2026-11-22",
-    "title": "AI is lowering the cost of corporate espionage targeting AI workers",
-    "intro": "Security experts warn that AI is making honey-trap schemes — espionage operations that use fabricated relationships to extract company secrets — significantly cheaper and harder to detect. Former CIA officer Aaron Brown told TechCrunch that founders and executives at AI companies receive almost no counterintelligence briefing, while AI tools now allow attackers to generate convincing fake personas, backgrounds, and voice calls at low cost. OpenAI has already begun warning its own employees about outsiders seeking to cultivate them for company secrets.",
-    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What honey-trap schemes involve and why AI changes them",
-        "text": "Honey-trap operations use sustained personal relationships — often posing as investors, recruiters, customers, or consultants — to build trust and gradually extract sensitive information. Perry Carpenter, chief deception strategist at KnowBe4, told TechCrunch that AI now allows attackers to research targets quickly, generate realistic fake profiles and professional histories, and conduct convincing voice calls at a fraction of previous costs. The human relationship element remains central, but the setup cost has fallen sharply."
-      },
-      {
-        "heading": "Who is being targeted in the AI sector",
-        "text": "Brown, who founded software company Lumbra after leaving the CIA, said that the most valuable assets in AI companies — model weights, infrastructure details, roadmaps, export decisions, and customer lists — sit with a small number of people, making founders and senior staff high-value targets. The article ties the concern to the situation involving Nvidia CEO Jensen Huang and allegations reported by the New York Times involving restricted chip shipments; Nvidia’s fallout from that situation was described as still unfolding at time of publication. OpenAI has separately begun briefing employees on the risk."
-      },
-      {
-        "heading": "What warning signs experts say to watch for",
-        "text": "Brown and Carpenter outlined practical indicators: coincidental meetings that recur, persistent curiosity about colleagues or internal processes, requests for secrecy about informal meetings, and pressure to provide introductions or information that gradually escalates. Brown offered a simple heuristic — would this person still be in contact if you lost your job? Anyone with access to sensitive systems or data, from board members to executive assistants, should be considered a potential target."
-      },
-      {
-        "heading": "What AI businesses can do to reduce exposure",
-        "text": "Carpenter stressed the importance of building a culture in which employees at any level can question unusual requests and escalate concerns without fear. Brown noted that most AI companies do not currently brief leadership on counterintelligence, which leaves a gap that well-resourced adversaries can exploit. Practical steps include identity verification for inbound professional contacts, defined escalation paths for unusual requests, and briefings for all staff with access to sensitive systems, not only executives."
-      }
-    ],
-    "addedOn": "2026-11-22",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ollama-v0-40-17",
-    "addedOn": "2026-11-21",
-    "category": "AI NEWS",
-    "title": "Ollama v0.40.17 release update",
-    "intro": "Ollama has released version v0.40.17, adding support for the 26B parameter Inkling 2 Mini model on Apple silicon and introducing various performance and usability improvements. This update affects users running local models on macOS, Windows, and Linux, addressing crucial memory allocation bugs and refining developer tooling. The release matters because it expands hardware-efficient model options while improving concurrent request handling and stability across platforms.",
-    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The upstream publisher Ollama has rolled out version v0.40.17, headlined by the introduction of Thinking Machines' Inkling 2 Mini. This 26B parameter model features 5.4B active parameters and looped layers for increased computation per token, requiring approximately 20GB of space to fit comfortably on Mac hardware. It supports text, images, tool calls, and thinking, achieving a 79.2% score on SWE-Bench Verified. At launch, Inkling 2 Mini is supported exclusively on Apple silicon, with personal computer support scheduled for a future update."
-      },
-      {
-        "heading": "",
-        "text": "In addition to the new model integration, the update brings significant performance and workflow enhancements. Ollama on Apple silicon can now serve multiple concurrent requests at once. Developers utilizing launch commands will notice improvements, such as deferred tool loading for Claude Code via `ollama launch claude` and automatic thinking option configuration in `ollama launch opencode`. Furthermore, context shift settings can now be adjusted without triggering a full model reload."
-      },
-      {
-        "heading": "",
-        "text": "Platform stability fixes are also a key focus of this release. Vulkan now utilizes memory mapping for integrated graphics processing units, resolving previous pinned memory allocation failures on shared-memory hardware, while Windows integrated GPUs no longer experience KV cache allocation failures on partially offloaded models. Users can also benefit from preserved JSON schema keywords in API tool definitions and improved shell behavior when executing commands without arguments."
-      },
-      {
-        "heading": "",
-        "text": "Users running local instances can check out the new features by updating their software and trying out the latest commands. To run the new model on compatible hardware, users can execute the provided command in their terminal."
-      }
-    ]
-  },
-  {
-    "slug": "ai-news-anthropic-ipo-closes-2026-11-21",
-    "title": "Anthropic closes IPO with $119.5 billion in combined proceeds",
-    "intro": "Anthropic completed the closing of its initial public offering on 20 November 2026, raising approximately $93.5 billion in gross proceeds from the public offering alone. A concurrent private placement with seven major technology companies added a further $26 billion, bringing combined gross proceeds to approximately $119.5 billion.",
-    "image": "https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What the offering involved",
-        "text": "Anthropic sold 1,127,000,000 Class A shares at $83.00 per share on the Nasdaq Global Select Market under the ticker symbol ANT, with trading beginning on 19 November 2026. The underwriters exercised their full option to purchase additional shares, increasing the total from the originally planned allocation. Goldman Sachs and Morgan Stanley led the offering, with more than a dozen additional banks acting as book-running managers."
-      },
-      {
-        "heading": "Which technology companies joined the private placement",
-        "text": "Alongside the public offering, Anthropic closed a concurrent private placement of Class N common stock totalling approximately $26 billion. The buyers were AMD, Broadcom, Google, Micron, Microsoft, NVIDIA, and TSMC Partners. The participation of cloud providers and chip manufacturers signals that Anthropic’s infrastructure is now considered essential to their own product roadmaps, not merely a portfolio bet."
-      },
-      {
-        "heading": "What this means for Anthropic’s competitive position",
-        "text": "Anthropic is structured as a Public Benefit Corporation, a designation it has maintained through the IPO. The capital raised will fund continued research and the expansion of Claude’s commercial products. The combined commitment from hardware, cloud and software companies suggests Anthropic occupies a distinct position in the AI supply chain that the market now prices at significant scale."
-      },
-      {
-        "heading": "What businesses using Claude should note",
-        "text": "The IPO does not directly change pricing or availability of Anthropic’s products in the near term. However, the scale of investment from infrastructure partners suggests continued model improvements and expanded enterprise integrations are likely. Businesses already using Claude should monitor enterprise product announcements in the coming months as the company deploys the capital raised."
-      }
-    ],
-    "addedOn": "2026-11-21",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-news-gemini-mac-computer-use-2026-11-21",
-    "title": "Google brings computer use to Gemini on Mac",
-    "intro": "Google announced on 19 November 2026 that the Gemini desktop app for macOS can now operate a user’s computer directly, completing tasks across local files, native applications and websites without requiring manual input at each step. The feature is available initially in English for users in the United States on paid Google AI Plus, Pro, or Ultra subscriptions.",
-    "image": "https://images.unsplash.com/photo-1734597949889-f8e2ec87c8ea?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What the feature can do",
-        "text": "Gemini’s computer use mode on Mac can organise files into folders, fill in forms, navigate native applications, and browse websites in the background while the user continues working on the same machine. The user’s cursor and screen remain free throughout. A live preview inside the chat window shows what the agent is doing, and users can pause, stop, or approve specific actions before they execute."
-      },
-      {
-        "heading": "Where it fits in the broader agentic landscape",
-        "text": "OpenAI, Anthropic, and Meta have offered comparable agentic desktop features before this Google announcement. Google’s entry into the category brings computer use to a large existing base of Workspace and Google AI subscribers. The company separately announced the broader rollout of Gemini Tasks earlier the same week, covering actions such as signing into websites, making online purchases, and booking appointments."
-      },
-      {
-        "heading": "Current limitations",
-        "text": "At launch, the feature is restricted to English and to users in the United States. It requires both the Gemini app for Mac and a paid subscription at the Plus, Pro, or Ultra tier. Google did not specify when it would expand to other markets, additional languages, or other operating systems. No Windows version was announced alongside this release."
-      },
-      {
-        "heading": "What this means for teams considering computer-use agents",
-        "text": "Computer use is moving from early experiment to standard feature across the main AI platforms. For businesses evaluating agentic workflows, the practical question is now less about whether the capability exists and more about which provider’s agent integrates reliably with the specific applications a team already uses. Oversight controls — the ability to pause or approve each action — remain an important consideration for sensitive or regulated workflows."
-      }
-    ],
-    "addedOn": "2026-11-21",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "anthropic-claude-4-enterprise-overview",
-    "title": "Claude 4 arrives: what every business using AI should understand",
-    "intro": "Anthropic released the Claude 4 family with significant gains in reasoning, context length and instruction following. Here is what actually changed, what it costs to use and where the real improvements matter.",
-    "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What changed in the Claude 4 family",
-        "text": "Claude 4 handles multi-step problems more reliably than its predecessor. The improvement is most visible in tasks that require the model to track constraints across a long conversation or document — policy comparison, contract review and complex scheduling. The context window has also increased, reducing the need to split long documents into chunks."
-      },
-      {
-        "heading": "Where the difference is practical",
-        "text": "Teams using AI for drafting and summarising shorter documents will notice marginal differences. The gains are most significant for work where errors are expensive: reviewing dense legal text, checking calculations across a report, or following a complex multi-step procedure. If your current workflow involves a person reviewing every AI output carefully, Claude 4 may reduce that load on specific tasks."
-      },
-      {
-        "heading": "What it costs to use",
-        "text": "Claude 4 is priced at a premium over the Haiku and lighter models. For high-volume, simpler tasks — generating standard reply drafts, categorising enquiries — the cost difference is unlikely to be justified. For lower-volume, higher-accuracy tasks, the trade-off looks different."
-      },
-      {
-        "heading": "What to watch next",
-        "text": "Anthropic has signalled further improvements to tool use and multi-agent coordination. We will continue to test these capabilities against real workflow scenarios and report on what is production-ready."
-      }
-    ],
-    "addedOn": "2026-11-20",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "google-gemini-workspace-november-2026",
-    "title": "Google Gemini in Workspace expands: what the new features actually do",
-    "intro": "Google rolled out a new round of Gemini capabilities across Docs, Sheets and Meet. We looked past the announcement to what the features do in practice and where they fit into real business workflows.",
-    "image": "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "The Docs and Sheets updates",
-        "text": "The expanded Gemini panel in Docs now handles longer document prompts without truncating context. In Sheets, the new formula assistant can suggest multi-step formulas for data cleaning tasks that previously required a specialist. Neither feature is flawless, but both reduce the time spent on structured, repeatable tasks."
-      },
-      {
-        "heading": "What changed in Meet",
-        "text": "Gemini in Meet now produces action items and summaries that reference specific speakers. The improvement in attribution accuracy reduces the follow-up needed to confirm who agreed to what. It still misses fast exchanges and cross-talk, so human review before distribution remains useful."
-      },
-      {
-        "heading": "Who should actually use this",
-        "text": "Teams already paying for a Google Workspace Business or Enterprise plan have access to Gemini without an additional licence fee for most features. If your team uses Docs and Sheets daily, the formula and document features are worth exploring. If your work does not go through Google apps, the update is not relevant."
-      },
-      {
-        "heading": "The integration question",
-        "text": "Gemini in Workspace does not connect to external systems outside the Google ecosystem without additional configuration. If your business process runs across Salesforce, Jira and Google simultaneously, you are still managing that boundary yourself."
-      }
-    ],
-    "addedOn": "2026-11-18",
-    "category": "AI NEWS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-trend-agentic-ai-2026",
-    "title": "Agentic AI is moving from demos to live deployments",
-    "intro": "AI that acts — browsing the web, writing files, sending messages — has shifted from conference keynotes to production systems. Here is where real deployments are happening, what is breaking, and what that means for businesses planning to adopt agents.",
-    "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What agentic AI actually means in production",
-        "text": "Agentic systems are AI models that call tools, execute code, browse web pages, and trigger external actions without a person confirming each step. In 2026 these systems have moved from research to commercial deployment. Customer support, software development, and research workflows are the most common early use cases."
-      },
-      {
-        "heading": "Where the deployments are succeeding",
-        "text": "The clearest wins are in narrow, well-defined tasks: extracting data from documents and updating a database, running a defined research process and returning a structured report, or triaging and routing inbound requests. When the goal is specific and the tools are clearly bounded, agents perform reliably enough to operate without close supervision."
-      },
-      {
-        "heading": "Where they are still breaking",
-        "text": "Open-ended tasks — ones where the right action depends on context the system cannot fully anticipate — remain unreliable. Agents tend to fail silently, completing a task with an incorrect result rather than stopping to flag the problem. This makes oversight design as important as capability."
-      },
-      {
-        "heading": "The business question to answer first",
-        "text": "Before adopting an agentic workflow, define what the agent cannot do without human confirmation. The oversight boundary matters more than the capability list. Start with one narrow, reversible task before expanding scope."
-      }
-    ],
-    "addedOn": "2026-11-20",
-    "category": "AI TRENDS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "ai-trend-open-source-models-2026",
-    "title": "Open source AI models are closing the gap with the frontier",
-    "intro": "Models that anyone can download and run locally have reached a quality level that is competitive for many business tasks. The implications for cost, privacy and vendor dependency are significant.",
-    "image": "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "What the gap looks like now",
-        "text": "A year ago, open models lagged noticeably behind GPT-4 and Claude on complex reasoning and instruction following. That gap has narrowed. Models like Llama 3 and Mistral variants now match or exceed earlier frontier models on many business-relevant benchmarks. For summarisation, classification, and structured data extraction, the difference is often not meaningful in practice."
-      },
-      {
-        "heading": "Why this matters for businesses",
-        "text": "Open models can be run on your own infrastructure. That changes the cost calculation significantly for high-volume use cases and removes the need to send data to a third-party API. For organisations with strict data governance requirements, this is the shift that makes certain use cases viable for the first time."
-      },
-      {
-        "heading": "What open models still cannot do as well",
-        "text": "On tasks that require following complex multi-step instructions reliably, handling ambiguity with judgment, or producing nuanced long-form output, frontier closed models retain a meaningful lead. The gap narrows with fine-tuning, but that requires expertise and maintenance overhead."
-      },
-      {
-        "heading": "How to think about the choice",
-        "text": "The question is not which model is best in absolute terms, but which model is good enough for a specific task at an acceptable cost with an acceptable data posture. Open models are now a serious option for a wider set of tasks than they were twelve months ago."
-      }
-    ],
-    "addedOn": "2026-11-19",
-    "category": "AI TRENDS",
-    "dailyGuide": false
-  },
-  {
-    "slug": "daily-ai-guide-2026-11-20",
-    "title": "Where to put approvals in an AI workflow — sales operations",
-    "intro": "Decide which actions can run automatically and which need a person to confirm. The guide explains how to apply that advice to a request to prepare a quote with incomplete product quantities, and what to check before trusting the result.",
-    "image": "https://images.unsplash.com/photo-1542744094-24638eff58bb?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "Separate reading from acting",
-        "text": "Drafting a response and sending it are different actions. Start by giving the system only the access needed to prepare a draft."
-      },
-      {
-        "heading": "Show the reviewer what matters",
-        "text": "Before an action runs, show the proposed change, who it affects and what evidence supports it. Give the reviewer a clear way to reject or edit it."
-      },
-      {
-        "heading": "Plan for mistakes",
-        "text": "Decide who can pause the workflow and how to recover if a wrong action gets through."
-      },
-      {
-        "heading": "Test the approval boundary",
-        "text": "Run one request with complete information, one with a missing detail, and one that exceeds the assistant’s authority. The first can be prepared for review, the second needs clarification, and the third must stay pending until an authorized person decides."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of a request to prepare a quote with incomplete product quantities. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
-    ],
-    "addedOn": "2026-11-20",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
-  },
-  {
-    "slug": "daily-ai-guide-2026-11-19",
-    "title": "How to test an AI workflow before rolling it out — sales operations",
-    "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to a request to prepare a quote with incomplete product quantities, and what to check before trusting the result.",
-    "image": "https://images.unsplash.com/photo-1758762641372-e3b52bf061d4?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "Define a passing result",
-        "text": "Pick one task and write down what a good answer must include. For a support reply, that might mean answering the question, citing the correct policy, and avoiding promises the company cannot keep."
-      },
-      {
-        "heading": "Test the awkward cases",
-        "text": "Include ordinary requests, missing information and requests outside the workflow. Keep the expected outcomes beside the examples so you can compare changes consistently."
-      },
-      {
-        "heading": "Decide when to stop",
-        "text": "If the system repeatedly fails on consequential cases, narrow its role or send those cases for review before expanding the rollout."
-      },
-      {
-        "heading": "Make the test repeatable",
-        "text": "Save the expected answer and the reason it passes beside each example. Rerun the same cases after changing the model or instructions. Track failures by type so you can tell whether a change improved accuracy or simply moved the mistakes elsewhere."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of a request to prepare a quote with incomplete product quantities. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
-    ],
-    "addedOn": "2026-11-19",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
-  },
-  {
-    "slug": "daily-ai-guide-2026-11-18",
-    "title": "Prepare useful test examples without copying customer data — internal IT",
-    "intro": "Use realistic examples that preserve the shape of the problem without exposing private details. The guide explains how to apply that advice to a request for access to a shared workspace without manager approval, and what to check before trusting the result.",
-    "image": "https://images.unsplash.com/photo-1787839227786-17f3149942a5?w=800&q=80&fit=crop&auto=format",
-    "body": [
-      {
-        "heading": "Write representative examples",
-        "text": "List the common request types and create fictional examples that cover them. Include a few vague or incomplete requests to check when the system asks for clarification."
-      },
-      {
-        "heading": "Remove unnecessary identifiers",
-        "text": "Use invented names, account IDs and contact details. Keep the business rules that affect the answer."
-      },
-      {
-        "heading": "Record the expected result",
-        "text": "For each example, note what the assistant should answer, decline or hand off. Reuse these examples after changes to compare behavior."
-      },
-      {
-        "heading": "Check the examples before sharing",
-        "text": "Replace names, identifiers, and distinctive details with fictional values while keeping the shape of the task. Include difficult cases such as a missing field or contradictory instructions. Have a colleague check that the examples are safe to share and still test the intended behavior."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of a request for access to a shared workspace without manager approval. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
-    ],
-    "addedOn": "2026-11-18",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format"
   }
 ]
