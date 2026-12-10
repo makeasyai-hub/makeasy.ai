@@ -1,5 +1,36 @@
 [
   {
+    "slug": "daily-ai-guide-2026-12-11",
+    "title": "How to check an AI answer against its sources — data operations",
+    "intro": "A source link is a starting point. Check that the linked material supports the specific claim. The guide explains how to apply that advice to a spreadsheet import with inconsistent date formats, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Start with the important claims",
+        "text": "Check dates, numbers and product limitations first. Open the original source and look for the exact scope of each claim."
+      },
+      {
+        "heading": "Keep qualifiers intact",
+        "text": "If a result applies to one model, plan or platform, say so. Avoid turning a narrow example into a general claim."
+      },
+      {
+        "heading": "Leave out unsupported details",
+        "text": "If the evidence does not answer a question, say what is unknown or remove the claim before sharing the answer."
+      },
+      {
+        "heading": "Record what the source actually says",
+        "text": "For each claim that could change a decision, note the source, the supporting passage, and any limits on where it applies. If sources disagree, explain the disagreement and leave the claim unresolved until you have stronger evidence."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of a spreadsheet import with inconsistent date formats. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-12-11",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80&fit=crop&auto=format",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "transformers-v5-27-0",
     "addedOn": "2026-12-09",
     "category": "AI NEWS",
@@ -168,74 +199,5 @@
       }
     ],
     "image": "https://images.unsplash.com/photo-1734597949889-f8e2ec87c8ea?w=800&q=80&fit=crop&auto=format"
-  },
-  {
-    "slug": "transformers-v5-26-0",
-    "addedOn": "2026-12-04",
-    "category": "AI NEWS",
-    "title": "Hugging Face Transformers v5.26.0 release update",
-    "intro": "Hugging Face has published version 5.26.0 of the Transformers library, introducing new model architectures like Qwen4, Molmo3, and Liquid Codec, alongside critical kernel updates and bug fixes. This release affects developers working with advanced multimodal, audio, and forecasting models, improving overall performance, compatibility, and inference accuracy. Users can explore the updated documentation and check out the new model checkpoints to test these features.",
-    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The latest release of Hugging Face Transformers brings several significant model additions to the ecosystem. Notable inclusions are Qwen4 and Qwen4 MoE for advanced text and conditional generation, the Molmo3 open vision-language model family from the Allen Institute for AI optimized for spatial and 3D grounding, the WeatherNext 2 forecasting model, and Liquid Codec for audio processing workflows. These additions expand the library's versatility across modalities, allowing researchers and practitioners to experiment with cutting-edge architectures out of the box."
-      },
-      {
-        "heading": "",
-        "text": "In addition to new models, version 5.26.0 delivers essential kernel updates and compatibility improvements. The package now integrates mamba-ssm v6 and flash-attn4 v2, while re-enabling Atlas Gated DeltaNet kernels for specific hardware lanes. Attention mechanisms have also received targeted fixes, such as correcting deferred generate checks for linear attention and encoder-decoder models, and enabling Flash Attention for compatible Gemma 4 checkpoints."
-      },
-      {
-        "heading": "",
-        "text": "Bug fixes span across continuous batching, tensor parallelism, and OpenVINO exporter routines, ensuring smoother execution and deployment. Developers are encouraged to review the updated model documentation and repository notes to adopt the new features and verify compatibility within their production pipelines."
-      }
-    ],
-    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format"
-  },
-  {
-    "slug": "ollama-v0-40-20",
-    "addedOn": "2026-12-04",
-    "category": "AI NEWS",
-    "title": "Ollama v0.40.20 release update",
-    "intro": "Ollama version 0.40.20 introduces support for Google's Medgemma 2 and Ai2's Molmo 3 models, alongside significant performance improvements and bug fixes for Apple silicon users. This update directly impacts developers and AI practitioners looking to run advanced open-source health and vision-language models locally.",
-    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "Ollama has announced the release of version 0.40.20, bringing major new model integrations and platform enhancements. The update adds Medgemma 2, Google's advanced open model designed for real-world clinical workflows, which can now be initiated using the command line. Additionally, the release introduces Ai2's Molmo 3 open vision-language model family in 4B and 8B sizes. Molmo 3 brings enhanced multi-image, 3D, and spatial understanding capabilities with pointing and segmentation support, currently available for Apple silicon users."
-      },
-      {
-        "heading": "",
-        "text": "Beyond new models, the update includes several performance boosts and workflow refinements. Chats on Apple silicon now retain restore points, and batched requests benefit from faster Inkling speculative decoding. Other improvements feature updated Gemma 4 image budgets and tool call handling, a fix for local model context limits in launch claude, and various updates to OpenAI-compatible completion endpoints, MLX, and llama.cpp."
-      },
-      {
-        "heading": "",
-        "text": "Users working with local AI models are encouraged to review the updated dependencies and try the new model options. Developers running Apple hardware can immediately test Molmo 3 or check multiple licenses using updated utility commands."
-      }
-    ],
-    "image": "https://images.unsplash.com/photo-1759752393975-7ca7b302fcc6?w=800&q=80&fit=crop&auto=format"
-  },
-  {
-    "slug": "transformers-v5-25-1",
-    "addedOn": "2026-12-03",
-    "category": "AI NEWS",
-    "title": "Hugging Face Transformers v5.25.1 release update",
-    "intro": "Hugging Face has published the transformers v5.25.1 patch release, addressing tokenizer sanitization, tensor parallelism for Gemma 4, and kernel compatibility updates. This update directly affects developers utilizing advanced models and custom inference kernels, ensuring improved stability and correct behavior. Users can now review the latest fixes to optimize their model workflows and dependency integrations.",
-    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The publisher Hugging Face has rolled out transformers v5.25.1, introducing a focused batch of bug fixes and compatibility adjustments. This patch addresses diverse components across the library, including specific improvements to tokenizers, model architectures, and underlying computation kernels."
-      },
-      {
-        "heading": "",
-        "text": "Key updates in this version include honoring tokenizer-configured control-token sanitization within chat templates and resolving per-layer input issues for Gemma 4 under tensor parallelism. Additionally, the release adjusts kernel compatibilities, updating to mamba-ssm v6 and flash-attn4 v2 to streamline performance for high-throughput environments."
-      },
-      {
-        "heading": "",
-        "text": "Developers and engineers working with these specific models and tokenization pipelines are encouraged to inspect their current setups against this patch. You can check the complete commit history and compare changes directly through the official GitHub repository to verify how these updates impact your deployment."
-      }
-    ],
-    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format"
   }
 ]
