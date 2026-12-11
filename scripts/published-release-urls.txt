@@ -6,3 +6,4 @@ https://github.com/ollama/ollama/releases/tag/v0.40.17
 https://github.com/huggingface/transformers/releases/tag/v5.26.0
 https://github.com/ollama/ollama/releases/tag/v0.40.20
 https://github.com/huggingface/transformers/releases/tag/v5.25.1
+https://github.com/ollama/ollama/releases/tag/v0.40.21
