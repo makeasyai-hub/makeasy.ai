@@ -1,5 +1,32 @@
 [
   {
+    "slug": "ollama-v0-40-24",
+    "addedOn": "2026-12-18",
+    "category": "AI NEWS",
+    "title": "Ollama v0.40.24 release update",
+    "intro": "Ollama has released version v0.40.24, introducing local support for Ai2's MolmoWeb2 browser agent models alongside cross-platform updates and improved tool calling reliability. This update affects developers and local AI users seeking enhanced multi-modal capabilities and API stability. Users can now pull new model sizes and test improved error handling across Windows, macOS, and Linux environments.",
+    "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80&fit=crop&auto=format",
+    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "Ollama has announced the release of version v0.40.24, bringing native local support for Ai2's MolmoWeb2 family of open browser agents. Available in 2B, 4B, 9B, and 27B parameter sizes, these models complete tasks on websites by processing screenshots. Running MolmoWeb2 locally requires Ai2's Chrome extension, with complete setup instructions available directly on the model library page."
+      },
+      {
+        "heading": "",
+        "text": "In addition to new model integrations, the latest update delivers several stability fixes and functionality improvements. Tool calling through the OpenAI-compatible API is now more reliable, and Qwen models have been updated to prevent errors when encountering malformed tool calls without requested tools. Furthermore, a crash affecting Qwen4 with a draft model on Apple silicon has been successfully resolved."
+      },
+      {
+        "heading": "",
+        "text": "Cross-platform users will also benefit from expanded capabilities in this release. Clef 2 now operates on both Windows and Linux, while `ollama launch pi` automatically configures Pi through the Ollama plugin. macOS users will notice improved memory tracking, and overall system dependencies have been refreshed for better performance."
+      },
+      {
+        "heading": "",
+        "text": "Developers and enthusiasts can check out the new release by updating their local installations and exploring the updated tool integration features. Try pulling the new browser agent models or testing the refined OpenAI-compatible API to experience the latest improvements."
+      }
+    ]
+  },
+  {
     "slug": "daily-ai-guide-2026-12-17",
     "title": "How to test an AI workflow before rolling it out — internal IT",
     "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to a request for access to a shared workspace without manager approval, and what to check before trusting the result.",
@@ -199,36 +226,5 @@
         "text": "Users and developers working with local models can check out the latest release to take advantage of these efficiency upgrades and expanded model compatibility. To test the new DeepSeek model or configure the automatic conversation paging settings, users can consult the updated documentation and FAQ guides provided by Ollama."
       }
     ]
-  },
-  {
-    "slug": "daily-ai-guide-2026-12-11",
-    "title": "How to check an AI answer against its sources — data operations",
-    "intro": "A source link is a starting point. Check that the linked material supports the specific claim. The guide explains how to apply that advice to a spreadsheet import with inconsistent date formats, and what to check before trusting the result.",
-    "body": [
-      {
-        "heading": "Start with the important claims",
-        "text": "Check dates, numbers and product limitations first. Open the original source and look for the exact scope of each claim."
-      },
-      {
-        "heading": "Keep qualifiers intact",
-        "text": "If a result applies to one model, plan or platform, say so. Avoid turning a narrow example into a general claim."
-      },
-      {
-        "heading": "Leave out unsupported details",
-        "text": "If the evidence does not answer a question, say what is unknown or remove the claim before sharing the answer."
-      },
-      {
-        "heading": "Record what the source actually says",
-        "text": "For each claim that could change a decision, note the source, the supporting passage, and any limits on where it applies. If sources disagree, explain the disagreement and leave the claim unresolved until you have stronger evidence."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of a spreadsheet import with inconsistent date formats. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
-    ],
-    "addedOn": "2026-12-11",
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80&fit=crop&auto=format",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
   }
 ]
