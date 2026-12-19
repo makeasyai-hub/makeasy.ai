@@ -1,5 +1,36 @@
 [
   {
+    "slug": "daily-ai-guide-2026-12-19",
+    "title": "How to check an AI answer against its sources — internal IT",
+    "intro": "A source link is a starting point. Check that the linked material supports the specific claim. The guide explains how to apply that advice to a request for access to a shared workspace without manager approval, and what to check before trusting the result.",
+    "body": [
+      {
+        "heading": "Start with the important claims",
+        "text": "Check dates, numbers and product limitations first. Open the original source and look for the exact scope of each claim."
+      },
+      {
+        "heading": "Keep qualifiers intact",
+        "text": "If a result applies to one model, plan or platform, say so. Avoid turning a narrow example into a general claim."
+      },
+      {
+        "heading": "Leave out unsupported details",
+        "text": "If the evidence does not answer a question, say what is unknown or remove the claim before sharing the answer."
+      },
+      {
+        "heading": "Record what the source actually says",
+        "text": "For each claim that could change a decision, note the source, the supporting passage, and any limits on where it applies. If sources disagree, explain the disagreement and leave the claim unresolved until you have stronger evidence."
+      },
+      {
+        "heading": "Try it with this scenario",
+        "text": "Use a sanitized example of a request for access to a shared workspace without manager approval. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
+      }
+    ],
+    "addedOn": "2026-12-19",
+    "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80&fit=crop&auto=format",
+    "category": "PRACTICAL GUIDE",
+    "dailyGuide": true
+  },
+  {
     "slug": "ollama-v0-40-24",
     "addedOn": "2026-12-18",
     "category": "AI NEWS",
@@ -180,51 +211,5 @@
     "image": "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?w=800&q=80&fit=crop&auto=format",
     "category": "PRACTICAL GUIDE",
     "dailyGuide": true
-  },
-  {
-    "slug": "transformers-v5-27-1",
-    "addedOn": "2026-12-12",
-    "category": "AI NEWS",
-    "title": "Hugging Face Transformers v5.27.1 release update",
-    "intro": "Hugging Face has published Transformers v5.27.1, introducing targeted bug fixes for Inkling 2 models, attention masks, and the training pipeline. This update directly benefits developers working with specific transformer architectures and iterative training workflows, improving model stability and performance.",
-    "image": "https://images.unsplash.com/photo-1734597949889-f8e2ec87c8ea?w=800&q=80&fit=crop&auto=format",
-    "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The upstream project huggingface/transformers has rolled out patch release v5.27.1, addressing several reported bugs and operational inconsistencies. This update includes critical adjustments for Inkling 2, specifically keeping the Loop message gates' down_proj out of quantization and moving relative bias alongside dynamic convolution into named functions."
-      },
-      {
-        "heading": "",
-        "text": "Additionally, the release resolves issues related to attention masks by passing position_ids across multiple architectures including gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM, and BioGPT. Developers utilizing the Trainer utility will also benefit from a fix preventing gradient leakage across epochs when using an IterableDataset combined with gradient accumulation."
-      },
-      {
-        "heading": "",
-        "text": "Users and developers working with these specific model types or training configurations should review the patch notes to determine if their workflows are impacted. Upgrading to v5.27.1 is recommended to ensure proper quantization behavior and prevent unexpected gradient accumulation errors during training."
-      }
-    ]
-  },
-  {
-    "slug": "ollama-v0-40-22",
-    "addedOn": "2026-12-12",
-    "category": "AI NEWS",
-    "title": "Ollama v0.40.22 release update",
-    "intro": "Ollama has released v0.40.22, introducing automatic conversation paging on the MLX runtime and native support for DeepSeek V4.1 Flash. These updates improve workflow persistence and hardware capabilities for users running local large language models on Apple hardware.",
-    "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80&fit=crop&auto=format",
-    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The publisher Ollama has rolled out version 0.40.22, bringing significant feature additions and performance improvements to its local AI platform. A standout feature in this release is conversation paging for the MLX runtime. Inactive conversations are now automatically paged to disk and restored upon return, allowing users to resume long chats seamlessly after model unloads or restarts without reprocessing the initial prompt."
-      },
-      {
-        "heading": "",
-        "text": "Additionally, the release adds local support for DeepSeek's deepseek-v4.1-flash on Apple hardware. This multimodal mixture-of-experts model features a one-million-token context window, though it requires substantial resources with a minimum of 300 GB of VRAM. Other improvements in v0.40.22 include enhanced concurrency for drafting models on MLX, proper stop sequence handling, and updated Windows CUDA builds adding B300 support."
-      },
-      {
-        "heading": "",
-        "text": "Users and developers working with local models can check out the latest release to take advantage of these efficiency upgrades and expanded model compatibility. To test the new DeepSeek model or configure the automatic conversation paging settings, users can consult the updated documentation and FAQ guides provided by Ollama."
-      }
-    ]
   }
 ]
