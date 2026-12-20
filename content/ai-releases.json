@@ -1,5 +1,28 @@
 [
   {
+    "slug": "ollama-v0-40-25",
+    "addedOn": "2026-12-20",
+    "category": "AI NEWS",
+    "title": "Ollama v0.40.25 release update",
+    "intro": "Ollama has published version v0.40.25, bringing important MLX runner improvements, new model support, and headless environment fixes. This update directly benefits users running local AI models on Apple silicon and headless Linux servers by improving compatibility and preventing unnecessary browser prompts.",
+    "image": "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80&fit=crop&auto=format",
+    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The publisher Ollama has rolled out version v0.40.25, introducing several targeted enhancements across its runner and command-line interfaces. Notable changes include MLX runner updates such as drafting the next block behind a lone verification and tokenizing message text that spells a control token as literal text. These adjustments refine performance and stability for supported hardware configurations."
+      },
+      {
+        "heading": "",
+        "text": "In addition to runner tweaks, the release adds support for new models including NemoChonk (Mistral 5) with quantized trunk import and muse-glimmer-1.5. A llama.cpp version bump to b13494 has also been included to ensure underlying inference capabilities remain up to date with upstream improvements."
+      },
+      {
+        "heading": "",
+        "text": "For users operating in specific server environments, the update addresses a command-line behavior on headless Linux by skipping the automatic browser opening for sign-in procedures. Users can review the full changelog on GitHub to verify all specific code adjustments and test the latest model additions in their local environments."
+      }
+    ]
+  },
+  {
     "slug": "daily-ai-guide-2026-12-19",
     "title": "How to check an AI answer against its sources — internal IT",
     "intro": "A source link is a starting point. Check that the linked material supports the specific claim. The guide explains how to apply that advice to a request for access to a shared workspace without manager approval, and what to check before trusting the result.",
@@ -178,37 +201,6 @@
     ],
     "addedOn": "2026-12-14",
     "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80&fit=crop&auto=format",
-    "category": "PRACTICAL GUIDE",
-    "dailyGuide": true
-  },
-  {
-    "slug": "daily-ai-guide-2026-12-13",
-    "title": "How to test an AI workflow before rolling it out — customer support",
-    "intro": "Build a small evaluation set around the work your team actually does. The guide explains how to apply that advice to a reply about a return whose order number is missing, and what to check before trusting the result.",
-    "body": [
-      {
-        "heading": "Define a passing result",
-        "text": "Pick one task and write down what a good answer must include. For a support reply, that might mean answering the question, citing the correct policy, and avoiding promises the company cannot keep."
-      },
-      {
-        "heading": "Test the awkward cases",
-        "text": "Include ordinary requests, missing information and requests outside the workflow. Keep the expected outcomes beside the examples so you can compare changes consistently."
-      },
-      {
-        "heading": "Decide when to stop",
-        "text": "If the system repeatedly fails on consequential cases, narrow its role or send those cases for review before expanding the rollout."
-      },
-      {
-        "heading": "Make the test repeatable",
-        "text": "Save the expected answer and the reason it passes beside each example. Rerun the same cases after changing the model or instructions. Track failures by type so you can tell whether a change improved accuracy or simply moved the mistakes elsewhere."
-      },
-      {
-        "heading": "Try it with this scenario",
-        "text": "Use a sanitized example of a reply about a return whose order number is missing. Compare what the assistant proposes with the expected result, then record which information or approval it still needs."
-      }
-    ],
-    "addedOn": "2026-12-13",
-    "image": "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?w=800&q=80&fit=crop&auto=format",
     "category": "PRACTICAL GUIDE",
     "dailyGuide": true
   }
