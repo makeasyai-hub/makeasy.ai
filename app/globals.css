@@ -13,8 +13,6 @@
   --ink-muted: #5a5a5a;
   --ink-light: #f2f2f2;
   --ink-light-muted: #9e9e9e;
-  --grid-light: rgba(17, 17, 17, 0.085);
-  --grid-dark: rgba(255, 255, 255, 0.09);
 }
 
 @theme inline {
@@ -56,14 +54,10 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-/* Architectural Grid Surfaces */
+/* Section surfaces */
 .surface-stone {
   background-color: var(--stone);
   color: var(--ink-dark);
-  background-image:
-    linear-gradient(to right, var(--grid-light) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-light) 1px, transparent 1px);
-  background-size: 25% 100%, 100% 180px;
 }
 
 .surface-stone-clean {
@@ -74,10 +68,6 @@ select:focus-visible {
 .surface-carbon {
   background-color: var(--carbon);
   color: var(--ink-light);
-  background-image:
-    linear-gradient(to right, var(--grid-dark) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-dark) 1px, transparent 1px);
-  background-size: 25% 100%, 100% 220px;
 }
 
 .surface-carbon-clean {
