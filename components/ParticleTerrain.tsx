@@ -164,34 +164,10 @@ export function ParticleTerrain() {
         className="absolute inset-0 w-full h-full"
       />
 
-      {/* Core Makeasy M Glass Node */}
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
-      >
-        <div className="relative w-24 h-28 sm:w-28 sm:h-32 rounded-2xl bg-[#111111]/90 backdrop-blur-md border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.35)] flex flex-col items-center justify-center">
-          <svg
-            viewBox="0 0 48 48"
-            fill="none"
-            className="w-12 h-12 sm:w-14 sm:h-14"
-          >
-            <path
-              d="M11 34V15h7l6 9 6-9h7v19h-7v-9l-6 8-6-8v9Z"
-              fill="#f2f2f2"
-            />
-            <circle cx="37" cy="9.5" r="3.5" fill="#ff6320" />
-          </svg>
-          <span className="mt-1.5 font-mono text-[8px] tracking-[0.18em] text-[#b4b4b4] uppercase">
-            makeasy core
-          </span>
-          <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#ff6320] rounded-xs" />
-        </div>
-      </div>
-
       {/* 4 Orbital Interactive Chips — Preserving original Hero Scene labels */}
       <Link
         href="/agents/linkedin"
-        className="group absolute left-[4%] sm:left-[10%] lg:left-[15%] top-[16%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] sm:left-[10%] lg:left-[20%] top-[16%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320]/15 text-[#ff6320] font-display font-bold text-sm flex items-center justify-center">
           in
@@ -206,7 +182,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/instagram"
-        className="group absolute right-[4%] sm:right-[10%] lg:right-[15%] top-[28%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] sm:right-[10%] lg:right-[20%] top-[28%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-white/10 text-[#f2f2f2] font-display text-base flex items-center justify-center">
           ◎
@@ -221,7 +197,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/solutions"
-        className="group absolute left-[6%] sm:left-[14%] lg:left-[22%] bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[6%] sm:left-[14%] lg:left-[27%] bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#111111] text-[#ff6320] text-base flex items-center justify-center">
           ✳
@@ -236,7 +212,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/leads"
-        className="group absolute right-[6%] sm:right-[14%] lg:right-[22%] bottom-[22%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[6%] sm:right-[14%] lg:right-[27%] bottom-[22%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320] text-[#111111] font-display font-bold text-sm flex items-center justify-center">
           P0
@@ -255,7 +231,7 @@ export function ParticleTerrain() {
           <span className="w-1.5 h-1.5 rounded-full bg-[#ff6320] animate-pulse" />
           CONNECTED BY DESIGN
         </span>
-        <span className="hidden sm:inline">01 / AI CORE — MOVE CURSOR</span>
+        <span className="hidden sm:inline">01 / AI AGENTS — MOVE CURSOR</span>
       </div>
 
       {/* Motion Accessibility Toggle & Caption */}
