@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { businessInfo, contactContent } from "@/lib/content";
+import { contactContent } from "@/lib/content";
 import { ArrowUpRight } from "./BrandMark";
 import { CornerBrackets, Eyebrow, PageIntro, SectionHeading } from "./GridMarkers";
 import { MagneticButton } from "./MagneticButton";
@@ -110,29 +110,6 @@ export function ContactView() {
                 <span>{contactContent.email}</span>
                 <ArrowUpRight className="w-4 h-4 text-[#ff6320]" />
               </a>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={businessInfo.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="MakeasyAI on LinkedIn"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white/5 border border-white/15 font-mono text-xs uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={businessInfo.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="MakeasyAI on Instagram"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white/5 border border-white/15 font-mono text-xs uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
-                >
-                  <span>Instagram</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
             </div>
 
             <p className="text-xs text-[#808080] leading-relaxed max-w-xs pt-2">
