@@ -3,6 +3,7 @@ import releaseArticles from "../content/ai-releases.json";
 export type Agent = {
   id: string;
   name: string;
+  category: "social" | "sales";
   channel: string;
   mark: string;
   description: string;
@@ -14,8 +15,9 @@ export type Agent = {
     title: string;
     accent: string;
   };
-  inputPlaceholder: string;
+  inputPlaceholder?: string;
   ctaLabel: string;
+  faqs?: { q: string; a: string }[];
 };
 
 export type ArticleBodySection = {
@@ -50,6 +52,7 @@ export const agents: Agent[] = [
   {
     id: "linkedin",
     name: "Make Pulse",
+    category: "social",
     channel: "LinkedIn",
     mark: "in",
     description:
@@ -77,6 +80,7 @@ export const agents: Agent[] = [
   {
     id: "instagram",
     name: "Make Spark",
+    category: "social",
     channel: "Instagram",
     mark: "◎",
     description:
@@ -100,6 +104,51 @@ export const agents: Agent[] = [
     },
     inputPlaceholder: "e.g. New product launch for a skincare brand",
     ctaLabel: "Generate Instagram carousel sample",
+  },
+  {
+    id: "leads",
+    name: "Make Signal",
+    category: "sales",
+    channel: "Leads",
+    mark: "P0",
+    description:
+      "Reads your new enquiries, ranks them by priority and tells you which to answer first. Set up for your business, under your own brand.",
+    sample: [
+      "Read each new enquiry",
+      "Rank it from P0 to P3",
+      "Show your team who to answer first",
+    ],
+    stepDetails: [
+      "Every 30 minutes, it checks for new contact form messages and emails sent straight to your enquiry inbox.",
+      "It weighs budget, company size and the size of the task, then checks whether the budget suits the work requested.",
+      "Each enquiry goes into a Google Sheet with its priority and the reason. Urgent ones also trigger an email alert.",
+    ],
+    heroDescription:
+      "Make Signal reads your new enquiries, ranks them from P0 to P3 and alerts you to the urgent ones. We set it up around your inbox, your budget rules and your brand.",
+    workflowHeading: {
+      label: "HOW IT WORKS",
+      title: "From a full inbox",
+      accent: "to a clear order.",
+    },
+    ctaLabel: "See an example",
+    faqs: [
+      {
+        q: "Can it carry our own brand?",
+        a: "Yes. We set it up for your business, so the lead sheet and alert emails can use your name. We agree on exactly what is branded before the build starts.",
+      },
+      {
+        q: "Does it reply to customers for us?",
+        a: "No. It ranks enquiries and alerts your team. A person decides what to say and sends the reply.",
+      },
+      {
+        q: "Who decides what counts as a good lead?",
+        a: "You do. We agree on your budget levels, preferred company sizes and types of work, then set the ranking rules around them.",
+      },
+      {
+        q: "What do you need to set it up?",
+        a: "Access to the inbox that receives your enquiries, a Google account for the lead sheet and your rules for a good lead. We confirm that your email provider and contact form are supported before we start.",
+      },
+    ],
   },
 ];
 
@@ -206,6 +255,7 @@ export const homeContent = {
     orbitals: [
       { id: "linkedin", mark: "in", name: "Make Pulse", tag: "AGENT" },
       { id: "instagram", mark: "◎", name: "Make Spark", tag: "AGENT" },
+      { id: "leads", mark: "P0", name: "Make Signal", tag: "AGENT" },
       { id: "custom", mark: "✳", name: "Your business", tag: "CUSTOM AI" },
     ],
   },
@@ -261,7 +311,7 @@ export const homeContent = {
       number: "02",
       pill: "OUR AI AGENTS",
       title: "Find a starting point we’ve already built.",
-      text: "Meet our LinkedIn and Instagram agents, then explore the fit and deployment options with the team.",
+      text: "Meet our LinkedIn, Instagram and lead agents, then explore the fit and deployment options with the team.",
       cta: "Browse our agents",
     },
   },
@@ -269,7 +319,7 @@ export const homeContent = {
     heading: {
       label: "03 / THE AGENT SPOTLIGHT",
       title: "A closer look at",
-      accent: "our social agents.",
+      accent: "our agents.",
       description:
         "A short introduction here. Dedicated agent pages explain the proposed workflow and the details to confirm before deployment.",
     },
