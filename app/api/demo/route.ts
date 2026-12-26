@@ -3,9 +3,16 @@ import {NextRequest,NextResponse} from 'next/server';
 // Make.com webhook — "Makeasy Live Demo — Pulse & Spark samples for website"
 const MAKE_HOOK='https://hook.eu1.make.com/8sat8vxbx938tjsgr96sesuw8qucthxd';
 // Keep the demo key server-side so it is never exposed to the browser
-const DEMO_KEY=process.env.MAKEASY_DEMO_KEY??'mkdemo_G2FCij8QqUxL0hfhA53Am-wPIezI5Vgt';
+const DEMO_KEY=process.env.MAKEASY_DEMO_KEY;
 
 export async function POST(req:NextRequest){
+ if(!DEMO_KEY){
+  console.error('MAKEASY_DEMO_KEY is not set');
+  return NextResponse.json(
+   {ok:false,reason:'unavailable',message:'The live demo is unavailable right now. Please contact us for a sample.'},
+   {status:503}
+  );
+ }
  try{
   const body=await req.json();
   const res=await fetch(MAKE_HOOK,{
