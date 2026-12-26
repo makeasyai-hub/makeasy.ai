@@ -212,7 +212,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/leads"
-        className="group absolute right-[6%] sm:right-[14%] lg:right-[27%] bottom-[22%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-1/2 -translate-x-1/2 top-[48%] sm:top-[31%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320] text-[#111111] font-display font-bold text-sm flex items-center justify-center">
           P0
