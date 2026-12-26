@@ -593,7 +593,7 @@ export const contactContent = {
     description:
       "You don’t need a technical specification to get in touch. A clear description of the work and your desired outcome is enough to begin.",
   },
-  formEndpoint: "https://formspree.io/f/xvkkdvep",
+  formEndpoint: "https://formspree.io/f/myejbdya",
   email: "info@makeasyai.dev",
   nextSteps: [
     {
