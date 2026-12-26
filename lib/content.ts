@@ -595,6 +595,38 @@ export const contactContent = {
   },
   formEndpoint: "https://formspree.io/f/myejbdya",
   email: "info@makeasyai.dev",
+  // The lead ranking reads these values from the enquiry email, so keep the
+  // currency code and plain numbers in `value`.
+  budgetRanges: {
+    INR: [
+      { value: "Under INR 50,000", label: "Under ₹50,000" },
+      { value: "INR 50,000 to 100,000", label: "₹50,000 to ₹1 lakh" },
+      { value: "INR 100,000 to 200,000", label: "₹1 lakh to ₹2 lakh" },
+      { value: "INR 200,000 to 500,000", label: "₹2 lakh to ₹5 lakh" },
+      { value: "INR 500,000 or more", label: "₹5 lakh or more" },
+    ],
+    USD: [
+      { value: "Under USD 600", label: "Under $600" },
+      { value: "USD 600 to 1,500", label: "$600 to $1,500" },
+      { value: "USD 1,500 to 3,000", label: "$1,500 to $3,000" },
+      { value: "USD 3,000 to 7,500", label: "$3,000 to $7,500" },
+      { value: "USD 7,500 or more", label: "$7,500 or more" },
+    ],
+    EUR: [
+      { value: "Under EUR 500", label: "Under €500" },
+      { value: "EUR 500 to 1,000", label: "€500 to €1,000" },
+      { value: "EUR 1,000 to 2,000", label: "€1,000 to €2,000" },
+      { value: "EUR 2,000 to 5,000", label: "€2,000 to €5,000" },
+      { value: "EUR 5,000 or more", label: "€5,000 or more" },
+    ],
+  },
+  companySizes: [
+    { value: "1 person", label: "Just me" },
+    { value: "2 to 9 people", label: "2 to 9 people" },
+    { value: "10 to 49 people", label: "10 to 49 people" },
+    { value: "50 to 249 people", label: "50 to 249 people" },
+    { value: "250 or more people", label: "250 or more people" },
+  ],
   nextSteps: [
     {
       num: "01",
@@ -619,7 +651,7 @@ export const modalCopy = {
     eyebrow: "ABOUT THIS PREVIEW",
     title: "Your information",
     primary:
-      "When you submit the contact form, your name, email, optional company, selected interest and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No analytics or payment service is connected. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
+      "When you submit the contact form, your name, email, company, optional company size, selected interest, budget range and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No analytics or payment service is connected. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
     secondary:
       "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
   },
@@ -687,7 +719,7 @@ export const privacyPolicyContent = {
         "We only collect personal information that you choose to share with us when interacting with the site:",
       ],
       bullets: [
-        "Contact form enquiries (/contact): Your name, email address, optional company name, area of interest, your message, and whether you choose to opt in to updates from makeasyAI.",
+        "Contact form enquiries (/contact): Your name, email address, company name, optional company size, area of interest, budget range, your message, and whether you choose to opt in to updates from makeasyAI.",
         "Live agent demos (/agents/linkedin and /agents/instagram): Your email address, optional business name, topic prompt, and tone selection so we can generate a sample and enforce daily demo rate limits (2 free samples per day).",
         "Direct email correspondence: Information you send directly to our business email address.",
       ],
