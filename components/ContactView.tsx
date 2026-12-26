@@ -8,11 +8,15 @@ import { ArrowUpRight } from "./BrandMark";
 import { CornerBrackets, Eyebrow, PageIntro, SectionHeading } from "./GridMarkers";
 import { MagneticButton } from "./MagneticButton";
 
+type BudgetCurrency = keyof typeof contactContent.budgetRanges;
+
 export function ContactView() {
   const searchParams = useSearchParams();
   const initialInterest = searchParams.get("interest") || "";
 
   const [subject, setSubject] = useState<string | null>(null);
+  const [currency, setCurrency] = useState<BudgetCurrency>("INR");
+  const [budget, setBudget] = useState("");
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -58,6 +62,8 @@ export function ContactView() {
       setStatus("success");
       form.reset();
       setSubject("");
+      setCurrency("INR");
+      setBudget("");
     } catch {
       setStatus("error");
       setError(
@@ -200,24 +206,46 @@ export function ContactView() {
                   </label>
                 </div>
 
-                <label className="block space-y-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
-                    Company (optional)
-                  </span>
-                  <input
-                    name="company"
-                    maxLength={200}
-                    autoComplete="organization"
-                    className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
-                  />
-                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label className="block space-y-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                      Company name *
+                    </span>
+                    <input
+                      name="company"
+                      required
+                      maxLength={200}
+                      autoComplete="organization"
+                      placeholder="Or your own name"
+                      className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                    />
+                  </label>
+                  <label className="block space-y-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                      Company size (optional)
+                    </span>
+                    <select
+                      name="company_size"
+                      defaultValue=""
+                      className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                    >
+                      <option value="">Please select</option>
+                      {contactContent.companySizes.map((size) => (
+                        <option key={size.value} value={size.value}>
+                          {size.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
 
                 <label className="block space-y-2">
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
-                    I’m interested in
+                    What do you need? *
                   </span>
                   <select
                     name="interest"
+                    required
                     value={selectedInterest}
                     onChange={(e) => setSubject(e.target.value)}
                     className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
@@ -232,12 +260,52 @@ export function ContactView() {
                   </select>
                 </label>
 
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <label className="block space-y-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                      Currency
+                    </span>
+                    <select
+                      value={currency}
+                      onChange={(e) => {
+                        setCurrency(e.target.value as BudgetCurrency);
+                        setBudget("");
+                      }}
+                      className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                    >
+                      <option value="INR">INR (₹)</option>
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                    </select>
+                  </label>
+                  <label className="block space-y-2 sm:col-span-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                      Budget for this project *
+                    </span>
+                    <select
+                      name="budget"
+                      required
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                    >
+                      <option value="">Please select</option>
+                      {contactContent.budgetRanges[currency].map((range) => (
+                        <option key={range.value} value={range.value}>
+                          {range.label}
+                        </option>
+                      ))}
+                      <option value="Not sure yet">Not sure yet</option>
+                    </select>
+                  </label>
+                </div>
+
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-requirement"
                     className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]"
                   >
-                    What would you like to achieve? *
+                    Describe your requirement *
                   </label>
                   <p className="text-xs text-[#9c9c9c]">
                     Please don&apos;t include passwords or sensitive personal
