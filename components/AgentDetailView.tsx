@@ -5,11 +5,32 @@ import { Eyebrow, SectionHeading } from "./GridMarkers";
 import { MagneticButton } from "./MagneticButton";
 import { AgentVisual } from "./AgentVisual";
 import { DemoChat } from "./DemoChat";
+import { LeadExample } from "./LeadExample";
 import { FAQAccordion } from "./FAQAccordion";
 import { CTASection } from "./CTASection";
 
-export function AgentDetailView({ id }: { id: "linkedin" | "instagram" }) {
+const defaultFaqs = [
+  {
+    q: "Is this agent ready to buy online?",
+    a: "The team has built the agent, but this preview is not live checkout. Availability, features and purchase terms must be confirmed with the team.",
+  },
+  {
+    q: "Are the steps above confirmed product features?",
+    a: "No. They illustrate a workflow to discuss. The team must demonstrate and confirm the actual product behaviour before you commit.",
+  },
+  {
+    q: "Can it be adapted to our process?",
+    a: "Share the changes you need. We’ll assess whether they fit the existing product or require a separate custom development scope.",
+  },
+];
+
+export function AgentDetailView({
+  id,
+}: {
+  id: "linkedin" | "instagram" | "leads";
+}) {
   const agent = agents.find((a) => a.id === id)!;
+  const isLeads = id === "leads";
 
   return (
     <>
@@ -32,9 +53,11 @@ export function AgentDetailView({ id }: { id: "linkedin" | "instagram" }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <Eyebrow className="mb-5">TEAM-BUILT / LIVE AGENT</Eyebrow>
+              <Eyebrow className="mb-5">
+                {isLeads ? "TEAM-BUILT / SET UP FOR YOU" : "TEAM-BUILT / LIVE AGENT"}
+              </Eyebrow>
               <h1 className="font-display text-5xl sm:text-6xl lg:text-[74px] font-bold tracking-[-0.04em] leading-[1.02] text-[#111111] mb-6">
-                {agent.name.split(" ")[0]}
+                {isLeads ? agent.name : agent.name.split(" ")[0]}
                 <br />
                 <span className="inline-block mt-2 bg-[#ff6320] text-[#111111] px-3 py-1 rounded-[5px] text-3xl sm:text-5xl font-semibold">
                   Meet your next possibility.
@@ -43,8 +66,8 @@ export function AgentDetailView({ id }: { id: "linkedin" | "instagram" }) {
               <p className="text-base sm:text-lg text-[#454545] max-w-xl leading-relaxed mb-8">
                 {agent.heroDescription}
               </p>
-              <MagneticButton href="#live-demo" variant="dark" size="lg">
-                Try the live demo
+              <MagneticButton href={isLeads ? "#example" : "#live-demo"} variant="dark" size="lg">
+                {isLeads ? agent.ctaLabel : "Try the live demo"}
               </MagneticButton>
             </div>
 
@@ -53,7 +76,7 @@ export function AgentDetailView({ id }: { id: "linkedin" | "instagram" }) {
                 id={agent.id}
                 mark={agent.mark}
                 channel={agent.channel}
-                index={agent.id === "linkedin" ? 0 : 1}
+                index={agents.indexOf(agent)}
                 large
               />
             </div>
@@ -96,7 +119,7 @@ export function AgentDetailView({ id }: { id: "linkedin" | "instagram" }) {
       </section>
 
       {/* Live Interactive Demo Widget — Dark Carbon */}
-      <DemoChat agentId={id} />
+      {isLeads ? <LeadExample /> : <DemoChat agentId={id} />}
 
       {/* Confirm Before You Commit — Light Stone */}
       <section className="surface-stone py-20 md:py-24 border-b border-black/10">
@@ -187,27 +210,14 @@ export function AgentDetailView({ id }: { id: "linkedin" | "instagram" }) {
           <div className="lg:col-span-7">
             <FAQAccordion
               dark
-              items={[
-                {
-                  q: "Is this agent ready to buy online?",
-                  a: "The team has built the agent, but this preview is not live checkout. Availability, features and purchase terms must be confirmed with the team.",
-                },
-                {
-                  q: "Are the steps above confirmed product features?",
-                  a: "No. They illustrate a workflow to discuss. The team must demonstrate and confirm the actual product behaviour before you commit.",
-                },
-                {
-                  q: "Can it be adapted to our process?",
-                  a: "Share the changes you need. We’ll assess whether they fit the existing product or require a separate custom development scope.",
-                },
-              ]}
+              items={agent.faqs ?? defaultFaqs}
             />
           </div>
         </div>
       </section>
 
       <CTASection
-        title={`Let’s talk about the ${agent.name}.`}
+        title={`Let’s talk about ${isLeads ? "" : "the "}${agent.name}.`}
         text="Bring your use case. We’ll help clarify fit and next steps."
       />
     </>
