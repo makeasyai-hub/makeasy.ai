@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { businessInfo } from "@/lib/content";
-import { ArrowUpRight, BrandLogo } from "./BrandMark";
+import { BrandLogo } from "./BrandMark";
 import { useCookieConsent } from "./CookieConsentProvider";
 
 const footerColumns = [
@@ -38,7 +38,7 @@ export function SiteFooter() {
     <footer className="surface-carbon relative border-t border-white/10 pt-16 md:pt-24 pb-10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 pb-16">
-          {/* Left Column: Brand, Email & Social Links */}
+          {/* Left Column: Brand & Email */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
               <BrandLogo light large />
@@ -57,26 +57,6 @@ export function SiteFooter() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
               >
                 {businessInfo.email}
-              </a>
-              <a
-                href={businessInfo.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="MakeasyAI on LinkedIn"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={businessInfo.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="MakeasyAI on Instagram"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/5 border border-white/15 font-mono uppercase tracking-[0.12em] text-[#e5e5e5] hover:border-[#ff6320] hover:text-[#ff6320] transition-colors"
-              >
-                <span>Instagram</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
