@@ -1,5 +1,5 @@
 import React from "react";
-import { Headset } from "lucide-react";
+import { Headset, Phone } from "lucide-react";
 
 const looks: Record<string, { surface: string; glow: string; tile: string }> = {
   linkedin: {
@@ -16,6 +16,11 @@ const looks: Record<string, { surface: string; glow: string; tile: string }> = {
     surface: "bg-[radial-gradient(ellipse_at_50%_65%,#4a2a19,#161616_78%)]",
     glow: "bg-white/25",
     tile: "bg-gradient-to-br from-[#f2f2f2] to-[#c9c9c9] text-[#ff6320] border-white shadow-[8px_10px_0_#8f3912,20px_24px_40px_rgba(0,0,0,0.45)]",
+  },
+  voice: {
+    surface: "bg-[radial-gradient(ellipse_at_50%_65%,#3a2a22,#121212_78%)]",
+    glow: "bg-[#ff6320]",
+    tile: "bg-gradient-to-br from-[#2b2b2b] to-[#0d0d0d] text-[#f2f2f2] border-white/25 shadow-[8px_10px_0_#ff7a40,20px_24px_40px_rgba(0,0,0,0.45)]",
   },
   leads: {
     surface: "bg-[radial-gradient(ellipse_at_50%_65%,#3a3a3a,#161616_78%)]",
@@ -74,6 +79,8 @@ export function AgentVisual({
       >
         {id === "support" ? (
           <Headset aria-hidden="true" strokeWidth={2.25} className={large ? "w-20 h-20" : "w-14 h-14"} />
+        ) : id === "voice" ? (
+          <Phone aria-hidden="true" strokeWidth={2.25} className={large ? "w-16 h-16" : "w-11 h-11"} />
         ) : (
           mark
         )}

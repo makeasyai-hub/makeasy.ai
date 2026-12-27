@@ -335,13 +335,15 @@ export function HomeView() {
 
           <div
             data-stagger-group
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
+            className="grid grid-cols-1 md:grid-cols-6 gap-6"
           >
             {agents.map((agent, idx) => (
               <article
                 key={agent.id}
                 data-stagger-item
-                className="group rounded-2xl bg-[#171717] border border-white/12 overflow-hidden hover:border-[#ff6320]/70 transition-all duration-300"
+                className={`group rounded-2xl bg-[#171717] border border-white/12 overflow-hidden hover:border-[#ff6320]/70 transition-all duration-300 ${
+                  idx < 3 ? "md:col-span-3 xl:col-span-2" : idx === 3 ? "md:col-span-3" : "md:col-span-6 xl:col-span-3"
+                }`}
               >
                 <Link
                   href={`/agents/${agent.id}`}

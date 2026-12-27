@@ -3,7 +3,7 @@ import releaseArticles from "../content/ai-releases.json";
 export type Agent = {
   id: string;
   name: string;
-  category: "social" | "sales" | "support";
+  category: "social" | "sales" | "support" | "voice";
   channel: string;
   mark: string;
   description: string;
@@ -199,6 +199,63 @@ export const agents: Agent[] = [
       },
     ],
   },
+  {
+    id: "voice",
+    name: "Make Echo",
+    category: "voice",
+    channel: "Voice",
+    mark: "☏",
+    description:
+      "Answers your calls, replies from the information you approve, books appointments and takes a message when a person is needed.",
+    sample: [
+      "Answer the call",
+      "Help or book",
+      "Pass it to a person",
+    ],
+    stepDetails: [
+      "It greets the caller, says it’s an AI receptionist and finds out what they need.",
+      "It is set up to answer from your approved information, offer only free times and read each booking back before saving it.",
+      "When it can’t help, it takes a message or a callback request. After the call you get a summary and transcript.",
+    ],
+    heroDescription:
+      "Make Echo is a voice receptionist for businesses that answer customer calls. Below, you can play a sample call for free and read along.",
+    workflowHeading: {
+      label: "HOW IT WORKS",
+      title: "From a ringing phone",
+      accent: "to a booked next step.",
+    },
+    ctaLabel: "Hear a sample call",
+    faqs: [
+      {
+        q: "Will callers know they’re talking to an AI?",
+        a: "Yes. Make Echo introduces itself as an AI receptionist at the start of every call.",
+      },
+      {
+        q: "Is the sample call a real customer call?",
+        a: "No. It is a scripted example with AI-generated voices. The clinic, the caller and the booking are made up.",
+      },
+      {
+        q: "Why is the demo a recording?",
+        a: "Live calls use voice and AI services that we pay for by the minute. A recording lets everyone hear Make Echo for free, as often as they like. To discuss it for your business, contact us.",
+      },
+      {
+        q: "Is it only for clinics?",
+        a: "No. The clinic is a sample. The same receptionist can be set up for businesses that take appointments, enquiries or support calls, such as salons, repair services and consultants.",
+      },
+      {
+        q: "Which languages does it speak?",
+        a: "The sample call is in English. For your business, tell us what your callers speak and we’ll confirm what is supported.",
+      },
+      {
+        q: "Can it answer my business phone?",
+        a: "Phone lines are set up for each business. Tell us which country and number you use, and we’ll confirm what is supported.",
+      },
+      {
+        q: "What happens when it can’t help?",
+        a: "It is instructed not to guess, and offers to take a message or arrange a callback. It does not give medical, legal or financial advice.",
+      },
+    ],
+  },
 ];
 
 const staticArticles: Article[] = [
@@ -360,7 +417,7 @@ export const homeContent = {
       number: "02",
       pill: "OUR AI AGENTS",
       title: "Find a starting point we’ve already built.",
-      text: "Meet our LinkedIn, Instagram and lead agents, then explore the fit and deployment options with the team.",
+      text: "Meet our social, lead, support and voice agents, then explore the fit and deployment options with the team.",
       cta: "Browse our agents",
     },
   },
@@ -918,7 +975,7 @@ export const termsContent = {
       ],
       bullets: [
         "Demo replies and samples are written by AI. They can be wrong, incomplete or similar to what other people receive, so check them before you use them.",
-        "The businesses shown in the support demo are samples. Their policies, prices and offers are not real.",
+        "The businesses shown in the support demo and the Make Echo sample call are samples. Their policies, prices and offers are not real.",
         "A ticket opened in the support demo is a demonstration, not a support request. To reach us, use the contact form or email.",
         "Do not enter passwords, payment details, confidential information or other people's personal information.",
       ],

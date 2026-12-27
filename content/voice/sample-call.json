@@ -1,0 +1,77 @@
+[
+ {
+  "role": "agent",
+  "at": 0.35,
+  "text": "Thanks for calling Brightside Dental Clinic. I’m an AI receptionist, and this is a sample business. How can I help?"
+ },
+ {
+  "role": "caller",
+  "at": 7.27,
+  "text": "Hi, how much is a teeth cleaning?"
+ },
+ {
+  "role": "agent",
+  "at": 9.76,
+  "text": "A teeth cleaning is fifteen hundred rupees. Would you like to book one?"
+ },
+ {
+  "role": "caller",
+  "at": 14.11,
+  "text": "Yes please. Do you have anything on Tuesday morning?"
+ },
+ {
+  "role": "agent",
+  "at": 17.91,
+  "text": "I have ten o’clock or half past ten on Tuesday. Which suits you?"
+ },
+ {
+  "role": "caller",
+  "at": 22.17,
+  "text": "Half past ten, please."
+ },
+ {
+  "role": "agent",
+  "at": 24.23,
+  "text": "And what name should I use?"
+ },
+ {
+  "role": "caller",
+  "at": 26.04,
+  "text": "Sam."
+ },
+ {
+  "role": "agent",
+  "at": 27.16,
+  "text": "So that’s a teeth cleaning on Tuesday at half past ten, for Sam. Is that right?"
+ },
+ {
+  "role": "caller",
+  "at": 32.2,
+  "text": "Yes, that’s right."
+ },
+ {
+  "role": "agent",
+  "at": 33.77,
+  "text": "You’re booked. Is there anything else I can help with?"
+ },
+ {
+  "role": "caller",
+  "at": 37.04,
+  "text": "Actually, one tooth has been a bit sensitive. What should I take for it?"
+ },
+ {
+  "role": "agent",
+  "at": 41.52,
+  "text": "I can’t give dental advice, but I can ask the team to call you back. Would you like that?"
+ },
+ {
+  "role": "caller",
+  "at": 46.33,
+  "text": "Yes, please."
+ },
+ {
+  "role": "agent",
+  "at": 47.87,
+  "text": "I’ve noted that for them. Thanks for calling, Sam. Goodbye!"
+ }
+]

@@ -235,6 +235,7 @@ export function ContactView() {
                     <option value="Make Spark">Make Spark</option>
                     <option value="Make Signal">Make Signal</option>
                     <option value="Make Assist">Make Assist</option>
+                    <option value="Make Echo">Make Echo</option>
                     <option value="Something else">Something else</option>
                   </select>
                 </label>

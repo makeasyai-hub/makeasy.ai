@@ -6,6 +6,7 @@ import { MagneticButton } from "./MagneticButton";
 import { AgentVisual } from "./AgentVisual";
 import { DemoChat } from "./DemoChat";
 import { SupportDemo } from "./SupportDemo";
+import { VoiceDemo } from "./VoiceDemo";
 import { LeadExample } from "./LeadExample";
 import { FAQAccordion } from "./FAQAccordion";
 import { CTASection } from "./CTASection";
@@ -28,11 +29,12 @@ const defaultFaqs = [
 export function AgentDetailView({
   id,
 }: {
-  id: "linkedin" | "instagram" | "leads" | "support";
+  id: "linkedin" | "instagram" | "leads" | "support" | "voice";
 }) {
   const agent = agents.find((a) => a.id === id)!;
   const isLeads = id === "leads";
   const isSupport = id === "support";
+  const isVoice = id === "voice";
 
   return (
     <>
@@ -56,10 +58,10 @@ export function AgentDetailView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
               <Eyebrow className="mb-5">
-                {isLeads ? "TEAM-BUILT / SET UP FOR YOU" : "TEAM-BUILT / LIVE AGENT"}
+                {isLeads || isVoice ? "TEAM-BUILT / SET UP FOR YOU" : "TEAM-BUILT / LIVE AGENT"}
               </Eyebrow>
               <h1 className="font-display text-5xl sm:text-6xl lg:text-[74px] font-bold tracking-[-0.04em] leading-[1.02] text-[#111111] mb-6">
-                {isLeads || isSupport ? agent.name : agent.name.split(" ")[0]}
+                {isLeads || isSupport || isVoice ? agent.name : agent.name.split(" ")[0]}
                 <br />
                 <span className="inline-block mt-2 bg-[#ff6320] text-[#111111] px-3 py-1 rounded-[5px] text-3xl sm:text-5xl font-semibold">
                   Meet your next possibility.
@@ -69,7 +71,7 @@ export function AgentDetailView({
                 {agent.heroDescription}
               </p>
               <MagneticButton href={isLeads ? "#example" : "#live-demo"} variant="dark" size="lg">
-                {isLeads ? agent.ctaLabel : "Try the live demo"}
+                {isLeads || isVoice ? agent.ctaLabel : "Try the live demo"}
               </MagneticButton>
             </div>
 
@@ -121,7 +123,7 @@ export function AgentDetailView({
       </section>
 
       {/* Live Interactive Demo Widget — Dark Carbon */}
-      {isLeads ? <LeadExample /> : isSupport ? <SupportDemo /> : <DemoChat agentId={id} />}
+      {isLeads ? <LeadExample /> : isSupport ? <SupportDemo /> : isVoice ? <VoiceDemo /> : <DemoChat agentId={id} />}
 
       {/* Confirm Before You Commit — Light Stone */}
       <section className="surface-stone py-20 md:py-24 border-b border-black/10">
@@ -219,7 +221,7 @@ export function AgentDetailView({
       </section>
 
       <CTASection
-        title={`Let’s talk about ${isLeads || isSupport ? "" : "the "}${agent.name}.`}
+        title={`Let’s talk about ${isLeads || isSupport || isVoice ? "" : "the "}${agent.name}.`}
         text="Bring your use case. We’ll help clarify fit and next steps."
       />
     </>
