@@ -11,6 +11,11 @@ const looks: Record<string, { surface: string; glow: string; tile: string }> = {
     glow: "bg-[#ff6320]",
     tile: "bg-gradient-to-br from-[#ff7a40] to-[#d94a0e] text-[#111111] border-[#ff9b6e] shadow-[8px_10px_0_#f2f2f2,20px_24px_40px_rgba(0,0,0,0.45)]",
   },
+  support: {
+    surface: "bg-[radial-gradient(ellipse_at_50%_65%,#4a2a19,#161616_78%)]",
+    glow: "bg-white/25",
+    tile: "bg-gradient-to-br from-[#f2f2f2] to-[#c9c9c9] text-[#ff6320] border-white shadow-[8px_10px_0_#8f3912,20px_24px_40px_rgba(0,0,0,0.45)]",
+  },
   leads: {
     surface: "bg-[radial-gradient(ellipse_at_50%_65%,#3a3a3a,#161616_78%)]",
     glow: "bg-[#ff6320]",

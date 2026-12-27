@@ -1,0 +1,56 @@
+[
+ {
+  "id": "store",
+  "label": "Online store",
+  "name": "Sample online store",
+  "about": "A small online shop that sells candles, ceramics and home textiles.",
+  "suggestions": ["How long does delivery take?", "Can I return a candle I have already used?", "My order arrived broken and I want my money back", "Do you sell gift cards?"],
+  "entries": [
+   {"id": "delivery-times", "source": "Delivery policy", "title": "Delivery times and cost", "text": "Standard delivery takes 3 to 5 working days and costs $5. It is free on orders over $60. Express delivery takes 1 to 2 working days and costs $12. Orders placed before 2 pm on a working day are packed the same day."},
+   {"id": "delivery-abroad", "source": "Delivery policy", "title": "International delivery", "text": "We deliver to the United States, Canada, the United Kingdom and India. Delivery outside the United States takes 7 to 12 working days and costs $18. Import duties are paid by the customer."},
+   {"id": "tracking", "source": "FAQ", "title": "Tracking an order", "text": "A tracking link is emailed when the parcel leaves our warehouse. If the link shows no movement for 3 working days, the support team can look into it with the order number."},
+   {"id": "returns", "source": "Returns policy", "title": "Returns", "text": "Unused items in their original packaging can be returned within 30 days of delivery. Candles that have been lit, and sale items marked final sale, cannot be returned. The customer pays return postage unless the item was faulty."},
+   {"id": "refund-time", "source": "Returns policy", "title": "Refund timing", "text": "Once a return reaches the warehouse and is approved, the refund goes back to the original payment method within 5 working days."},
+   {"id": "damaged", "source": "Returns policy", "title": "Damaged or wrong items", "text": "Report damaged or wrong items within 7 days of delivery with the order number and a photo. A team member reviews each case and arranges a replacement or refund."},
+   {"id": "change-order", "source": "FAQ", "title": "Changing or cancelling an order", "text": "Orders can be changed or cancelled only until they are packed. A team member has to make the change, so contact support as soon as possible with the order number."},
+   {"id": "candle-care", "source": "Product guide", "title": "Candle materials and care", "text": "Our candles are made from soy wax with cotton wicks. Trim the wick to 5 mm before each use and do not burn a candle for more than 4 hours at a time."},
+   {"id": "hours", "source": "FAQ", "title": "Support hours", "text": "The support team answers Monday to Friday, 9 am to 6 pm Eastern Time, and aims to reply within one working day."}
+  ]
+ },
+ {
+  "id": "saas",
+  "label": "SaaS company",
+  "name": "Sample software company",
+  "about": "A project planning app for small teams.",
+  "suggestions": ["What is included in the Team plan?", "How do I reset my password?", "I was charged twice this month", "Do you have a Jira integration?"],
+  "entries": [
+   {"id": "plans", "source": "Pricing page", "title": "Plans and prices", "text": "Starter is free for up to 3 users and 2 projects. Team costs $9 per user per month and includes unlimited projects, file sharing and calendar view. Business costs $19 per user per month and adds single sign-on, audit log and priority support."},
+   {"id": "trial", "source": "Pricing page", "title": "Free trial", "text": "The Team and Business plans have a 14-day free trial. No card is needed. When the trial ends, the workspace moves to the Starter plan unless a paid plan is chosen."},
+   {"id": "password", "source": "Help centre", "title": "Resetting a password", "text": "Choose Forgot password on the sign-in page and enter your email address. The reset link works for 60 minutes. Check the spam folder if it does not arrive. Accounts that use single sign-on reset their password with their own company."},
+   {"id": "billing-changes", "source": "Billing policy", "title": "Changing or cancelling a plan", "text": "A workspace owner can upgrade, downgrade or cancel under Settings, then Billing. Cancelling stops the next renewal and the paid plan stays active until the end of the billing period."},
+   {"id": "refunds", "source": "Billing policy", "title": "Refunds and wrong charges", "text": "Yearly plans can be refunded within 14 days of purchase. Monthly plans are not refunded for part of a month. Wrong or duplicate charges are checked by the billing team, who need the invoice number."},
+   {"id": "integrations", "source": "Help centre", "title": "Integrations", "text": "The app connects with Slack, Google Calendar, Google Drive and Make. Connections are set up under Settings, then Integrations, by a workspace admin."},
+   {"id": "export", "source": "Help centre", "title": "Exporting data", "text": "Workspace admins can export all projects as CSV files under Settings, then Data. The export is emailed as a download link that works for 24 hours."},
+   {"id": "security", "source": "Security page", "title": "Data storage and security", "text": "Data is encrypted in transit and at rest and backed up every day. Security questionnaires and data processing agreements are handled by a person on the security team."},
+   {"id": "support-hours", "source": "Help centre", "title": "Support hours", "text": "Support is available Monday to Friday, 9 am to 6 pm UK time. Business plan customers get a first reply within 4 working hours, other plans within 1 working day."}
+  ]
+ },
+ {
+  "id": "education",
+  "label": "Education provider",
+  "name": "Sample online academy",
+  "about": "An online school with short courses in design, data and marketing.",
+  "suggestions": ["Do I get a certificate?", "How many hours a week will I need?", "I am falling behind and want to move to the next batch", "Do you help with job placement?"],
+  "entries": [
+   {"id": "courses", "source": "Course catalogue", "title": "Courses and length", "text": "Three courses are open: Design Foundations (8 weeks), Data Analysis with Python (12 weeks) and Digital Marketing (6 weeks). Each needs about 6 hours a week, including one live class."},
+   {"id": "fees", "source": "Fees policy", "title": "Fees and instalments", "text": "Design Foundations costs $320, Data Analysis with Python costs $480 and Digital Marketing costs $240. Fees can be paid in full or in 3 equal monthly instalments at no extra cost."},
+   {"id": "start-dates", "source": "Course catalogue", "title": "Start dates", "text": "New batches start on the first Monday of every month. Enrolment closes 3 days before the start date or when the batch reaches 30 students."},
+   {"id": "requirements", "source": "Course catalogue", "title": "Entry requirements", "text": "No earlier experience is needed for Design Foundations or Digital Marketing. Data Analysis with Python expects basic spreadsheet skills. All courses are taught in English and need a laptop."},
+   {"id": "recordings", "source": "Student handbook", "title": "Live classes and recordings", "text": "Live classes take place on Wednesdays at 6 pm UK time. Recordings are posted within 24 hours and stay available for 6 months after the course ends."},
+   {"id": "certificate", "source": "Student handbook", "title": "Certificates", "text": "Students who complete all assignments and score at least 60 percent on the final project receive a digital certificate within 2 weeks of the course ending."},
+   {"id": "refunds", "source": "Fees policy", "title": "Refunds", "text": "A full refund is available until 7 days after the course starts. After that, fees are not refunded, but a student adviser can discuss moving to a later batch."},
+   {"id": "batch-change", "source": "Student handbook", "title": "Moving to another batch", "text": "A student can move to a later batch once at no cost. A student adviser has to approve and arrange the move, and needs the student's course name and registered email address."},
+   {"id": "advisers", "source": "Student handbook", "title": "Student advisers", "text": "Student advisers answer Monday to Saturday, 10 am to 7 pm UK time, and aim to reply within one working day."}
+  ]
+ }
+]

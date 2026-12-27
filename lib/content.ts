@@ -3,7 +3,7 @@ import releaseArticles from "../content/ai-releases.json";
 export type Agent = {
   id: string;
   name: string;
-  category: "social" | "sales";
+  category: "social" | "sales" | "support";
   channel: string;
   mark: string;
   description: string;
@@ -147,6 +147,55 @@ export const agents: Agent[] = [
       {
         q: "What do you need to set it up?",
         a: "Access to the inbox that receives your enquiries, a Google account for the lead sheet and your rules for a good lead. We confirm that your email provider and contact form are supported before we start.",
+      },
+    ],
+  },
+  {
+    id: "support",
+    name: "Make Assist",
+    category: "support",
+    channel: "Support",
+    mark: "?",
+    description:
+      "Answers customers from the FAQs and documents you approve, opens tickets, and brings in a person when it should.",
+    sample: [
+      "Answer from approved information",
+      "Open a clear ticket",
+      "Hand over to a person",
+    ],
+    stepDetails: [
+      "Every answer has to be based on an entry you approved. If nothing covers the question, it says so instead of guessing.",
+      "The ticket has a subject, a category, a priority and a short summary, so nobody has to read the whole chat first.",
+      "Refunds, account changes, complaints and requests for a person go to your team. The agent never claims it has done them.",
+    ],
+    heroDescription:
+      "Make Assist answers customers in seconds from the FAQs and documents you approve. When it can’t answer, it opens a ticket and hands over to a person. Try it below, with a sample business or your own FAQs.",
+    workflowHeading: {
+      label: "HOW IT WORKS",
+      title: "From a customer’s question",
+      accent: "to a clear next step.",
+    },
+    ctaLabel: "Try the live demo",
+    faqs: [
+      {
+        q: "What happens when it doesn’t know the answer?",
+        a: "It says it doesn’t have that information and offers to open a ticket for a person. You can see this in the demo by asking something the sample business hasn’t covered.",
+      },
+      {
+        q: "Who is it for?",
+        a: "Businesses that get the same questions again and again, such as online shops, SaaS companies and education providers. The demo has a sample of each.",
+      },
+      {
+        q: "Can it issue refunds or change orders?",
+        a: "Not in this demo. It collects the details and passes the request to a person. Any action in your own systems would be agreed with you, with the approvals you want.",
+      },
+      {
+        q: "Which helpdesks and channels does it work with?",
+        a: "Tell us what you use. We check what each platform supports and confirm the connections before you commit.",
+      },
+      {
+        q: "What happens to what I type in the demo?",
+        a: "Your messages go to our AI provider to write the reply. If you open a ticket, we keep the ticket and your contact details. Please don’t enter real customer data.",
       },
     ],
   },
@@ -771,6 +820,7 @@ export const privacyPolicyContent = {
       bullets: [
         "Contact form enquiries (/contact): Your name, email address, company name, optional company size, area of interest, budget range, your message, and whether you choose to opt in to updates from makeasyAI.",
         "Live agent demos (/agents/linkedin and /agents/instagram): Your email address, optional business name, topic prompt, and tone selection so we can generate a sample and enforce daily demo rate limits (2 free samples per day).",
+        "Live support demo (/agents/support): The questions and any FAQ text you enter, so we can generate replies. If you open a demo ticket, we also store your name, email address, last question, a short summary and whether we may contact you.",
         "Direct email correspondence: Information you send directly to our business email address.",
       ],
     },
@@ -782,7 +832,7 @@ export const privacyPolicyContent = {
       ],
       bullets: [
         "To review and respond to your enquiry (typically within 1–2 business days).",
-        "To generate requested Make Pulse or Make Spark sample outputs and manage daily demo usage limits.",
+        "To generate requested Make Pulse or Make Spark sample outputs and Make Assist replies, and to manage daily demo usage limits.",
         "To send occasional makeasyAI updates only if you explicitly tick the optional updates checkbox on the contact form.",
         "To maintain security, prevent abuse or spam, and ensure core website reliability.",
       ],
@@ -795,7 +845,7 @@ export const privacyPolicyContent = {
       ],
       bullets: [
         "Formspree: Processes and stores contact form submissions and delivers enquiry notifications to our team.",
-        "Make.com webhook & AI demo workflow: Processes live agent demo requests submitted on the Make Pulse and Make Spark pages.",
+        "Make.com webhook & AI demo workflow: Processes live agent demo requests submitted on the Make Pulse, Make Spark and Make Assist pages.",
         "Hosting & delivery providers: Serve pages securely over HTTPS and maintain availability.",
       ],
     },

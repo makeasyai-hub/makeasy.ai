@@ -10,7 +10,7 @@ import { MagneticButton } from "./MagneticButton";
 import { CTASection } from "./CTASection";
 
 export function AgentsView() {
-  const [filter, setFilter] = useState<"all" | "social" | "sales" | "custom">("all");
+  const [filter, setFilter] = useState<"all" | "social" | "sales" | "support" | "custom">("all");
   const [search, setSearch] = useState("");
 
   const list =
@@ -47,6 +47,7 @@ export function AgentsView() {
                   ["all", "All agents"],
                   ["social", "Social agents"],
                   ["sales", "Sales agents"],
+                  ["support", "Support agents"],
                   ["custom", "Custom build"],
                 ] as const
               ).map(([id, label]) => (
@@ -134,6 +135,8 @@ export function AgentsView() {
                 className={`group rounded-2xl bg-[#1f1f1f] border border-white/15 p-8 flex flex-col items-start min-h-[380px] hover:border-[#ff6320]/70 transition-colors ${
                   list.length > 0 && list.length % 3 === 0
                     ? "lg:col-span-full lg:min-h-0"
+                    : list.length % 3 === 1
+                    ? "lg:col-span-2"
                     : ""
                 }`}
               >
@@ -167,7 +170,7 @@ export function AgentsView() {
                 No agents match “{search}”.
               </h3>
               <p className="text-sm text-[#9c9c9c]">
-                Try LinkedIn, Instagram or Leads, or talk to us about a custom
+                Try LinkedIn, Instagram, Leads or Support, or talk to us about a custom
                 requirement.
               </p>
               <MagneticButton
