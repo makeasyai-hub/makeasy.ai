@@ -891,29 +891,119 @@ export const termsContent = {
   eyebrow: "LEGAL / TERMS OF SERVICE",
   title: "Terms of Service",
   summary:
-    "Terms governing your use of the makeasyAI website, interactive agent demos, and informational guides.",
-  lastUpdated: "[Effective date] (Placeholder — final copy to follow)",
+    "Terms governing your use of the makeasyAI website, live agent demos, articles and guides.",
+  lastUpdated: "December 27, 2026",
   sections: [
     {
-      id: "overview",
-      heading: "Website scope & operator",
+      id: "about-these-terms",
+      heading: "About these terms",
       paragraphs: [
-        `This website is operated by ${businessInfo.legalName}. Final Terms of Service copy is being prepared for public launch.`,
-        "By accessing this site, you agree to use its pages, interactive demos, and contact forms responsibly and lawfully.",
+        "This website is operated by Makeasy AI Pvt Ltd, trading as MakeasyAI, based in New Delhi, India. In these terms, \"we\" and \"us\" mean that business.",
+        "By using this website, you agree to these terms. If you do not agree, please do not use the site. If you use it for a company, you confirm that you may accept these terms on its behalf.",
       ],
     },
     {
-      id: "demos-and-samples",
-      heading: "Interactive demos & informational content",
+      id: "what-these-terms-cover",
+      heading: "What these terms cover",
       paragraphs: [
-        "Agent listings, concept lab workflows, and live demo outputs are provided to help prospective clients explore capabilities and discuss fit. Specific commercial terms, deliverables, and deployment scopes are agreed separately in writing.",
+        "These terms cover the website, its free demos and its articles and guides. They do not cover paid work.",
+        "Agent descriptions on this site are not a binding offer. If you hire us or buy an agent, the scope, price, payment, support and ownership terms are agreed separately in writing. If that agreement conflicts with these terms, that agreement applies.",
+      ],
+    },
+    {
+      id: "live-agent-demos",
+      heading: "Live agent demos",
+      paragraphs: [
+        "The demos let you try our agents before you talk to us. They are free and have daily limits. We may change, pause or remove them at any time.",
+      ],
+      bullets: [
+        "Demo replies and samples are written by AI. They can be wrong, incomplete or similar to what other people receive, so check them before you use them.",
+        "The businesses shown in the support demo are samples. Their policies, prices and offers are not real.",
+        "A ticket opened in the support demo is a demonstration, not a support request. To reach us, use the contact form or email.",
+        "Do not enter passwords, payment details, confidential information or other people's personal information.",
+      ],
+    },
+    {
+      id: "your-content",
+      heading: "Your content and demo samples",
+      paragraphs: [
+        "You keep any rights you have in the text you enter. You allow us and our service providers to process it so that we can run the demo, keep it secure and respond to you. Please enter only text that you have the right to use.",
+        "You may use the samples a demo creates for you, including in your business. We do not promise that a sample is original or free of other people's rights.",
+      ],
+    },
+    {
+      id: "acceptable-use",
+      heading: "Acceptable use",
+      paragraphs: [
+        "When you use this site, you must not:",
+      ],
+      bullets: [
+        "Break the law or infringe anyone's rights.",
+        "Try to get around demo limits, or send automated requests to the demos or forms.",
+        "Try to gain access to our systems, accounts or keys, or disrupt the site.",
+        "Enter harmful code, or use the demos to create unlawful, deceptive or abusive content.",
+        "Impersonate another person, or give contact details that are not yours.",
+      ],
+      closing: [
+        "We may limit or block access if we reasonably believe these rules have been broken.",
+      ],
+    },
+    {
+      id: "our-content",
+      heading: "Our content",
+      paragraphs: [
+        "The website's design, text, graphics and branding belong to us or to those who license them to us. You may view and share links to our pages. Please ask before you copy or republish a substantial part of the site.",
+      ],
+    },
+    {
+      id: "articles-guides-links",
+      heading: "Articles, guides and links",
+      paragraphs: [
+        "Our news and guides are general information, not professional advice. AI products change quickly, so check important details with the original source.",
+        "Some pages link to websites run by others. We do not control those sites and are not responsible for their content.",
+      ],
+    },
+    {
+      id: "availability",
+      heading: "Availability",
+      paragraphs: [
+        "We work to keep the site accurate and available, but it is provided \"as is\". We do not promise that it will always be available, free of errors or suitable for a particular purpose.",
+      ],
+    },
+    {
+      id: "our-responsibility",
+      heading: "Our responsibility to you",
+      paragraphs: [
+        "Nothing in these terms limits any responsibility or consumer right that cannot be limited by law.",
+        "Otherwise, as far as the law allows, we are not liable for indirect losses, or for lost profit, business or data, that result from using this free website, its demos or its content.",
+      ],
+    },
+    {
+      id: "governing-law",
+      heading: "Governing law",
+      paragraphs: [
+        "These terms are governed by the laws of India, and the courts in New Delhi will handle any dispute. If you are a consumer, you keep any protection that the law where you live gives you.",
+      ],
+    },
+    {
+      id: "privacy-and-cookies",
+      heading: "Privacy and cookies",
+      paragraphs: [
+        "Our Privacy Policy explains how we handle personal information. Our Cookie Policy explains what the site stores in your browser.",
+      ],
+    },
+    {
+      id: "changes",
+      heading: "Changes to these terms",
+      paragraphs: [
+        "We may update these terms as our website or services change. The date at the top shows the latest version, which applies from the day it is published.",
       ],
     },
     {
       id: "contact",
-      heading: "Questions",
+      heading: "Contact",
       paragraphs: [
-        `For questions regarding these terms or commercial engagements, contact ${businessInfo.email}.`,
+        `For questions about these terms, email ${businessInfo.email}.`,
       ],
     },
   ],
