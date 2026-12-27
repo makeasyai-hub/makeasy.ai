@@ -815,12 +815,13 @@ export const privacyPolicyContent = {
       id: "information-we-collect",
       heading: "Information you provide to us",
       paragraphs: [
-        "We only collect personal information that you choose to share with us when interacting with the site:",
+        "We collect the personal information you choose to share with us, and your IP address when you use the support demo:",
       ],
       bullets: [
         "Contact form enquiries (/contact): Your name, email address, company name, optional company size, area of interest, budget range, your message, and whether you choose to opt in to updates from makeasyAI.",
         "Live agent demos (/agents/linkedin and /agents/instagram): Your email address, optional business name, topic prompt, and tone selection so we can generate a sample and enforce daily demo rate limits (2 free samples per day).",
         "Live support demo (/agents/support): The questions and any FAQ text you enter, so we can generate replies. If you open a demo ticket, we also store your name, email address, last question, a short summary and whether we may contact you.",
+        "Support demo usage limits: When you use the support demo, our website uses your IP address to count your questions and tickets over 24 hours, so we can apply the daily limits and prevent abuse. We hold this count only in temporary server memory and do not add your IP address to your ticket or our enquiry records.",
         "Direct email correspondence: Information you send directly to our business email address.",
       ],
     },
@@ -922,25 +923,61 @@ export const cookiePolicyContent = {
   eyebrow: "LEGAL / COOKIE POLICY",
   title: "Cookie Policy",
   summary:
-    "How makeasyAI uses essential storage and optional analytics cookies, and how you can manage your preferences at any time.",
-  lastUpdated: "[Effective date] (Placeholder — final copy to follow)",
+    "What the makeasyAI website stores in your browser, why, and how you can change your choice.",
+  lastUpdated: "December 27, 2026",
   sections: [
     {
-      id: "what-we-use",
-      heading: "How we use cookies and local storage",
+      id: "cookies-and-local-storage",
+      heading: "Cookies and local storage",
       paragraphs: [
-        "We keep cookie usage minimal. Non-essential scripts and analytics remain disabled by default until you explicitly accept them.",
+        "Cookies are small files that a website saves in your browser. Local storage is a similar space in your browser that a website can use to remember a setting. This policy covers both.",
+      ],
+    },
+    {
+      id: "what-we-store",
+      heading: "What we store",
+      paragraphs: [
+        "Our site saves one item, in local storage. It is necessary because it remembers your cookie choice, so we don't have to ask on every visit.",
       ],
       bullets: [
-        "Necessary (Always on): Stores your cookie consent decision locally in your browser so we respect your preference on future visits.",
-        "Analytics (Off by default): Optional measurement tools that only load if you select Accept all or enable Analytics in Manage preferences.",
+        "Name: makeasy_cookie_consent_v1",
+        "What it holds: whether you accepted or rejected analytics, and the date and time you chose.",
+        "How long it lasts: until you clear this site's data in your browser. It has no automatic end date.",
+        "Who can read it: this website, in your browser. We do not use it to identify you or follow you to other sites.",
+      ],
+      closing: [
+        "Our hosting provider, Vercel, may sometimes check that a visit comes from a real browser. If you pass that check, Vercel creates a security session in your browser that is valid for 1 hour. It is necessary to protect the site from automated abuse.",
+      ],
+    },
+    {
+      id: "analytics",
+      heading: "Analytics",
+      paragraphs: [
+        "We do not currently use any analytics or advertising cookies. The Analytics setting is off by default.",
+        "If you accept analytics, we save that choice, but no analytics tool loads today. Before we add one, we will update this policy with its name, its purpose and how long its cookies last, and ask for your choice again.",
       ],
     },
     {
       id: "managing-choices",
-      heading: "Changing or withdrawing consent",
+      heading: "Changing your choice",
       paragraphs: [
-        "You can review or change your cookie preferences at any time by clicking \"Cookie settings\" in the footer or using the preferences button below.",
+        "You can change your choice at any time with \"Cookie settings\" in the footer or the button at the bottom of this page. Rejecting analytics does not affect how the site or the demos work.",
+        "You can also delete stored data in your browser's settings. If you do, we will ask for your choice again on your next visit.",
+      ],
+    },
+    {
+      id: "other-services",
+      heading: "Other services",
+      paragraphs: [
+        "Our contact form sends your enquiry to Formspree, and our live demos are processed through Make.com. Our Privacy Policy explains what is shared with them.",
+        "Our site links to other websites, such as LinkedIn and Instagram. If you open them, their own cookie policies apply.",
+      ],
+    },
+    {
+      id: "changes-and-contact",
+      heading: "Changes and contact",
+      paragraphs: [
+        `We will update this policy when what we store changes. The date at the top shows the latest version. For questions, email ${businessInfo.email}.`,
       ],
     },
   ],

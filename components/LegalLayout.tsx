@@ -7,6 +7,8 @@ export type LegalSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  /** Paragraphs shown after the bullets. */
+  closing?: string[];
 };
 
 export function LegalLayout({
@@ -152,6 +154,14 @@ export function LegalLayout({
                       ))}
                     </ul>
                   )}
+                  {section.closing?.map((p, pIdx) => (
+                    <p
+                      key={pIdx}
+                      className="text-[15px] sm:text-base leading-[1.75] text-[#2e2e2e]"
+                    >
+                      {p}
+                    </p>
+                  ))}
                 </div>
               </section>
             ))}
