@@ -29,6 +29,12 @@ const looks: Record<string, { surface: string; glow: string; tile: string }> = {
   },
 };
 
+// Card labels that differ from "<channel> SYSTEMS".
+const cardLabels: Record<string, string> = {
+  support: "CUSTOMER SUPPORT SYSTEMS",
+  voice: "VOICE AGENT",
+};
+
 export function AgentVisual({
   id,
   mark,
@@ -88,7 +94,7 @@ export function AgentVisual({
 
       {/* Telemetry Labels */}
       <span className="absolute left-5 bottom-4 font-mono text-[9px] tracking-[0.18em] uppercase text-[#a6a6a6]">
-        MAKEASY / {channel.toUpperCase()} {large ? "AGENT" : "SYSTEMS"}
+        MAKEASY / {large ? `${channel} AGENT` : (cardLabels[id] ?? `${channel} SYSTEMS`)}
       </span>
       <span className="absolute right-5 top-4 font-mono text-xs text-[#ff6320]">
         0{index + 1}
