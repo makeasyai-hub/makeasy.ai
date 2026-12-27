@@ -1,5 +1,28 @@
 [
   {
+    "slug": "ollama-v0-40-26",
+    "addedOn": "2026-12-27",
+    "category": "AI NEWS",
+    "title": "Ollama v0.40.26 release update",
+    "intro": "Ollama has released version 0.40.26, bringing key reliability improvements for tool calling, faster response times for Claude Code and the OpenAI-compatible Responses API, and several bug fixes. This update directly benefits developers working with advanced model interactions, local runners, and macOS installations. Users can now enjoy smoother integrations and more resilient API handling across multiple platforms.",
+    "image": "https://images.unsplash.com/photo-1542744094-24638eff58bb?w=800&q=80&fit=crop&auto=format",
+    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+    "body": [
+      {
+        "heading": "Release overview",
+        "text": "The publisher Ollama has rolled out version 0.40.26, introducing significant enhancements designed to streamline local AI workflows. Notably, the update delivers more reliable tool calling support for Muse Glimmer 1.0 and 1.5. Additionally, developers utilizing Claude Code on the MLX runner will experience faster responses, as the prompt cache is now successfully preserved when a client edits a reply prior to submission."
+      },
+      {
+        "heading": "",
+        "text": "Performance optimizations also extend to API streaming and error handling. The OpenAI-compatible Responses API now features faster streaming for long responses. Furthermore, the `/v1/chat/completions` endpoint has been updated to prevent errors when encountering earlier tool calls with empty arguments, ensuring smoother multi-turn conversations."
+      },
+      {
+        "heading": "",
+        "text": "For macOS users, this release resolves an issue where the installation script occasionally failed to launch Ollama on certain systems. Clearer documentation regarding cloud model authentication is also included to assist users with setup. Developers are encouraged to check out the updated documentation and try the latest features by updating their Ollama environments."
+      }
+    ]
+  },
+  {
     "slug": "daily-ai-guide-2026-12-26",
     "title": "Where to put approvals in an AI workflow — research",
     "intro": "Decide which actions can run automatically and which need a person to confirm. The guide explains how to apply that advice to a summary of two documents that disagree about a date, and what to check before trusting the result.",
@@ -184,28 +207,5 @@
     "image": "https://images.unsplash.com/photo-1771054243991-e7b2d194ac96?w=800&q=80&fit=crop&auto=format",
     "category": "PRACTICAL GUIDE",
     "dailyGuide": true
-  },
-  {
-    "slug": "ollama-v0-40-25",
-    "addedOn": "2026-12-20",
-    "category": "AI NEWS",
-    "title": "Ollama v0.40.25 release update",
-    "intro": "Ollama has published version v0.40.25, bringing important MLX runner improvements, new model support, and headless environment fixes. This update directly benefits users running local AI models on Apple silicon and headless Linux servers by improving compatibility and preventing unnecessary browser prompts.",
-    "image": "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80&fit=crop&auto=format",
-    "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-    "body": [
-      {
-        "heading": "Release overview",
-        "text": "The publisher Ollama has rolled out version v0.40.25, introducing several targeted enhancements across its runner and command-line interfaces. Notable changes include MLX runner updates such as drafting the next block behind a lone verification and tokenizing message text that spells a control token as literal text. These adjustments refine performance and stability for supported hardware configurations."
-      },
-      {
-        "heading": "",
-        "text": "In addition to runner tweaks, the release adds support for new models including NemoChonk (Mistral 5) with quantized trunk import and muse-glimmer-1.5. A llama.cpp version bump to b13494 has also been included to ensure underlying inference capabilities remain up to date with upstream improvements."
-      },
-      {
-        "heading": "",
-        "text": "For users operating in specific server environments, the update addresses a command-line behavior on headless Linux by skipping the automatic browser opening for sign-in procedures. Users can review the full changelog on GitHub to verify all specific code adjustments and test the latest model additions in their local environments."
-      }
-    ]
   }
 ]
