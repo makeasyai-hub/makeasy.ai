@@ -150,7 +150,7 @@ export function SiteFooter() {
 
           <span>© 2026 {businessInfo.legalName}. All rights reserved.</span>
 
-          <span className="text-[#6d6d6d]">{businessInfo.legalName}</span>
+          <span className="text-[#6d6d6d]">{businessInfo.brandName}</span>
         </div>
       </div>
     </footer>

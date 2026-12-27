@@ -766,7 +766,7 @@ export const modalCopy = {
 
 export const businessInfo = {
   brandName: "MakeasyAI",
-  legalName: "MakeasyAI",
+  legalName: "Makeasy AI Pvt Ltd",
   email: "info@makeasyai.dev",
   linkedinUrl: "https://www.linkedin.com/company/makeasyai/",
   instagramUrl: "https://www.instagram.com/makeasyai?dmpr=MWN2M3d1eTUwY2p6ZQ==",
