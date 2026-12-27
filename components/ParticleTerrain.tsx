@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Headset } from "lucide-react";
 
 export function ParticleTerrain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -164,7 +165,7 @@ export function ParticleTerrain() {
         className="absolute inset-0 w-full h-full"
       />
 
-      {/* 4 Orbital Interactive Chips — Preserving original Hero Scene labels */}
+      {/* 5 Orbital Interactive Chips — Preserving original Hero Scene labels */}
       <Link
         href="/agents/linkedin"
         className="group absolute left-[4%] sm:left-[10%] lg:left-[20%] top-[16%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
@@ -197,7 +198,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/solutions"
-        className="group absolute left-[6%] sm:left-[14%] lg:left-[27%] bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[6%] sm:left-[14%] lg:left-[27%] bottom-[19%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#111111] text-[#ff6320] text-base flex items-center justify-center">
           ✳
@@ -219,6 +220,21 @@ export function ParticleTerrain() {
         </span>
         <span className="leading-tight">
           <span className="block text-xs font-semibold">Make Signal</span>
+          <span className="block font-mono text-[9px] tracking-[0.15em] text-[#9e9e9e]">
+            AGENT
+          </span>
+        </span>
+      </Link>
+
+      <Link
+        href="/agents/support"
+        className="group absolute right-[6%] sm:right-[14%] lg:right-[27%] bottom-[19%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+      >
+        <span className="w-8 h-8 rounded-lg bg-[#ff6320]/15 text-[#ff6320] flex items-center justify-center">
+          <Headset aria-hidden="true" className="w-5 h-5" />
+        </span>
+        <span className="leading-tight">
+          <span className="block text-xs font-semibold">Make Assist</span>
           <span className="block font-mono text-[9px] tracking-[0.15em] text-[#9e9e9e]">
             AGENT
           </span>
@@ -251,7 +267,7 @@ export function ParticleTerrain() {
 
       <p className="sr-only">
         An interactive three-dimensional AI wave connecting LinkedIn, Instagram,
-        lead ranking and custom business workflows. Decorative illustration, not a live agent
+        lead ranking, customer support and custom business workflows. Decorative illustration, not a live agent
         connection.
       </p>
     </div>
