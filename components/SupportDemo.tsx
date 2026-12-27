@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
+import { Headset } from 'lucide-react';
 import samples from '../content/support/samples.json';
 import { SectionHeading } from './GridMarkers';
 import { MagneticButton } from './MagneticButton';
@@ -115,7 +116,7 @@ export function SupportDemo() {
       </form> : <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <section aria-label="Customer chat" className={`${PANEL} lg:col-span-7`}>
           <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <span aria-hidden="true" className="w-10 h-10 rounded-lg bg-[#ff6320] text-[#111111] font-display text-xl font-bold flex items-center justify-center">?</span>
+            <span aria-hidden="true" className="w-10 h-10 rounded-lg bg-[#ff6320] text-[#111111] flex items-center justify-center"><Headset className="w-6 h-6" /></span>
             <div><b className="block font-display text-base text-[#f2f2f2]">Make Assist</b><span className="text-xs text-[#a6a6a6]">{sample ? sample.name : 'Answering from your text'}</span></div>
             {messages.length > 0 && <button type="button" onClick={restart} className="ml-auto rounded-md border border-white/20 px-3 py-2 text-xs text-[#d0d0d0] hover:border-white/45 cursor-pointer">Start again</button>}
           </div>

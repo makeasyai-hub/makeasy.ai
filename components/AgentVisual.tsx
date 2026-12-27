@@ -1,4 +1,5 @@
 import React from "react";
+import { Headset } from "lucide-react";
 
 const looks: Record<string, { surface: string; glow: string; tile: string }> = {
   linkedin: {
@@ -71,7 +72,11 @@ export function AgentVisual({
           transform: "perspective(450px) rotateY(-16deg) rotateX(8deg) rotateZ(-5deg)",
         }}
       >
-        {mark}
+        {id === "support" ? (
+          <Headset aria-hidden="true" strokeWidth={2.25} className={large ? "w-20 h-20" : "w-14 h-14"} />
+        ) : (
+          mark
+        )}
       </div>
 
       {/* Telemetry Labels */}
