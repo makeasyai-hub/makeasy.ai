@@ -801,7 +801,7 @@ export const privacyPolicyContent = {
   title: "Privacy Policy",
   summary:
     "How makeasyAI collects, uses, stores, and protects information when you visit our website, try our agent demos, or contact our team.",
-  lastUpdated: "[Effective date] (Drafted November 27, 2026)",
+  lastUpdated: "December 27, 2026",
   sections: [
     {
       id: "who-we-are",
