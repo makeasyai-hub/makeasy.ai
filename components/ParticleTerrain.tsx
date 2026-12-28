@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Headset, Phone } from "lucide-react";
 
 export function ParticleTerrain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -55,7 +54,7 @@ export function ParticleTerrain() {
       const dt = Math.min((stamp - lastStamp) / 1000, 0.05) || 0.016;
       lastStamp = stamp;
 
-      const isReduced = paused || media.matches || document.hidden;
+      const isReduced = media.matches || document.hidden;
       if (!isReduced) {
         time += dt;
         pointer.x += (targetPointer.x - pointer.x) * 0.06;
@@ -143,6 +142,15 @@ export function ParticleTerrain() {
       }
     };
 
+    // Restart the loop when the tab becomes visible again or the motion setting changes
+    const restart = () => {
+      cancelAnimationFrame(rafId);
+      lastStamp = performance.now();
+      rafId = requestAnimationFrame(drawFrame);
+    };
+    document.addEventListener("visibilitychange", restart);
+    media.addEventListener("change", restart);
+
     rafId = requestAnimationFrame(drawFrame);
 
     return () => {
@@ -150,8 +158,10 @@ export function ParticleTerrain() {
       ro.disconnect();
       host.removeEventListener("pointermove", onPointerMove);
       host.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", restart);
+      media.removeEventListener("change", restart);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div
@@ -265,19 +275,11 @@ export function ParticleTerrain() {
         <span className="hidden sm:inline">01 / AI AGENTS — MOVE CURSOR</span>
       </div>
 
-      {/* Motion Accessibility Toggle & Caption */}
-      <div className="absolute bottom-3.5 left-5 right-5 flex justify-between items-center z-20">
+      {/* Caption */}
+      <div className="absolute bottom-3.5 left-5 right-5 flex items-center z-20 pointer-events-none">
         <span className="font-mono text-[10px] tracking-[0.15em] text-[#222222]/80 bg-[#dcdcdc]/70 backdrop-blur-sm px-2.5 py-1 rounded uppercase">
           ONE IDEA. MANY POSSIBILITIES.
         </span>
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="font-mono text-[10px] tracking-[0.12em] uppercase px-3 py-1.5 rounded-full bg-[#111111]/85 text-[#f2f2f2] border border-white/15 hover:border-[#ff6320] transition-colors cursor-pointer"
-        >
-          {paused ? "▶ Enable motion" : "Ⅱ Pause motion"}
-        </button>
       </div>
 
       <p className="sr-only">
