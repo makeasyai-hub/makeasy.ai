@@ -262,6 +262,7 @@ export function DemoChat({ agentId }: { agentId: string }) {
           )}
 
           <form
+            data-clarity-mask="true"
             onSubmit={run}
             aria-busy={step === "loading"}
             className="space-y-5"

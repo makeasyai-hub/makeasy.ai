@@ -95,7 +95,7 @@ export function SupportDemo() {
     setMessages((m) => [...m, { role: 'agent', text: `Ticket ${data.id} is open and waiting for a person, with a summary of your question. This is a demo, so nobody will reply to it.` }]);
   }
 
-  return <section id="live-demo" className="surface-carbon py-20 md:py-28 border-y border-white/10">
+  return <section id="live-demo" data-clarity-mask="true" className="surface-carbon py-20 md:py-28 border-y border-white/10">
     <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
       <SectionHeading dark label="LIVE DEMO" title="Be the customer." accent="See what your team sees."
         description="These are real answers from the live agent. The businesses are samples." />

@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 export type CookiePreferences = {
   necessary: true;
@@ -15,7 +16,8 @@ export type CookiePreferences = {
   savedAt: string;
 };
 
-const STORAGE_KEY = "makeasy_cookie_consent_v1";
+export const CONSENT_STORAGE_KEY = "makeasy_cookie_consent_v2";
+const STORAGE_KEY = CONSENT_STORAGE_KEY;
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -107,7 +109,8 @@ export function CookieConsentProvider({
     <CookieConsentContext.Provider value={{ preferences, reopenBanner }}>
       {children}
 
-      {/* Non-essential analytics scripts must only load when preferences?.analytics === true */}
+      {/* Google Analytics and Clarity load only when preferences?.analytics === true */}
+      <SiteAnalytics analyticsAccepted={preferences?.analytics === true} />
 
       <AnimatePresence>
         {bannerOpen && (
@@ -129,9 +132,10 @@ export function CookieConsentProvider({
                     COOKIE PREFERENCES
                   </div>
                   <p className="text-xs sm:text-sm text-[#d2d2d2] leading-relaxed">
-                    We use essential cookies to keep the site working reliably.
-                    Analytics cookies are off by default and only load if you
-                    accept them. Read our{" "}
+                    We use essential storage to keep the site working and count
+                    visits without cookies. Google Analytics and Microsoft
+                    Clarity are off by default and only load if you accept
+                    them. Read our{" "}
                     <Link
                       href="/cookies"
                       className="text-[#ff6320] underline underline-offset-4 hover:text-white"
@@ -190,8 +194,9 @@ export function CookieConsentProvider({
                         Analytics cookies
                       </label>
                       <p className="text-xs text-[#9c9c9c] mt-0.5">
-                        Optional measurement to understand how visitors use the
-                        site. Off by default.
+                        Google Analytics and Microsoft Clarity, to see which
+                        pages help visitors and where they come from. Off by
+                        default.
                       </p>
                     </div>
                     <button

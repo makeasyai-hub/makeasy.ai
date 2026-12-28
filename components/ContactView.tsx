@@ -124,6 +124,7 @@ export function ContactView() {
           >
             <CornerBrackets dark />
             <form
+              data-clarity-mask="true"
               onSubmit={submit}
               action={contactContent.formEndpoint}
               method="POST"

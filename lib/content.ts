@@ -807,7 +807,7 @@ export const modalCopy = {
     eyebrow: "ABOUT THIS PREVIEW",
     title: "Your information",
     primary:
-      "When you submit the contact form, your name, email, company, optional company size, selected interest, budget range and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No analytics or payment service is connected. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
+      "When you submit the contact form, your name, email, company, optional company size, selected interest, budget range and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No payment service is connected. We count visits without cookies, and Google Analytics and Microsoft Clarity load only if you accept them in Cookie settings. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
     secondary:
       "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
   },
@@ -858,7 +858,7 @@ export const privacyPolicyContent = {
   title: "Privacy Policy",
   summary:
     "How makeasyAI collects, uses, stores, and protects information when you visit our website, try our agent demos, or contact our team.",
-  lastUpdated: "December 27, 2026",
+  lastUpdated: "December 28, 2026",
   sections: [
     {
       id: "who-we-are",
@@ -883,6 +883,18 @@ export const privacyPolicyContent = {
       ],
     },
     {
+      id: "visit-data",
+      heading: "Information collected when you visit",
+      paragraphs: [
+        "We measure how the website is used so we can improve it. We cannot see your name, email address or phone number from these tools, and we do not try to identify individual visitors.",
+      ],
+      bullets: [
+        "Visit counts (all visitors): Vercel Web Analytics records each page view with the page, the site that linked to it, your country, device type, browser and operating system. It sets no cookies and stores nothing in your browser. It tells visits apart with a value that is discarded within a day, so it cannot follow you over time.",
+        "Google Analytics (only if you accept analytics): Records the pages you view, how long you stay, how you reached us and your approximate location (country, region and city), which Google works out from your IP address without storing it. Google signals and advertising features are switched off.",
+        "Microsoft Clarity (only if you accept analytics): Records how pages are used, such as clicks, scrolling and mouse movement, as session replays and heatmaps. What you type in our forms and demos is masked and not recorded.",
+      ],
+    },
+    {
       id: "how-we-use-information",
       heading: "How we use your information",
       paragraphs: [
@@ -893,6 +905,7 @@ export const privacyPolicyContent = {
         "To generate requested Make Pulse or Make Spark sample outputs and Make Assist replies, and to manage daily demo usage limits.",
         "To send occasional makeasyAI updates only if you explicitly tick the optional updates checkbox on the contact form.",
         "To maintain security, prevent abuse or spam, and ensure core website reliability.",
+        "To understand which pages are useful and where visitors come from, using the visit data described above.",
       ],
     },
     {
@@ -905,6 +918,8 @@ export const privacyPolicyContent = {
         "Formspree: Processes and stores contact form submissions and delivers enquiry notifications to our team.",
         "Make.com webhook & AI demo workflow: Processes live agent demo requests submitted on the Make Pulse, Make Spark and Make Assist pages.",
         "Hosting & delivery providers: Serve pages securely over HTTPS and maintain availability.",
+        "Vercel Web Analytics: Counts visits without cookies, as described above.",
+        "Google Analytics (Google) and Microsoft Clarity (Microsoft): Measure how the site is used, only if you accept analytics.",
       ],
     },
     {
@@ -915,7 +930,8 @@ export const privacyPolicyContent = {
       ],
       bullets: [
         "Necessary storage: Always active to remember your cookie consent choice and keep the website functioning properly.",
-        "Analytics cookies: Off by default. We do not load analytics or non-essential scripts unless you explicitly choose to accept them via the cookie banner or Cookie settings.",
+        "Visit counts: Vercel Web Analytics runs for every visitor because it uses no cookies and stores nothing in your browser.",
+        "Analytics cookies: Off by default. Google Analytics and Microsoft Clarity load only if you choose to accept them via the cookie banner or Cookie settings.",
       ],
     },
     {
@@ -1071,7 +1087,7 @@ export const cookiePolicyContent = {
   title: "Cookie Policy",
   summary:
     "What the makeasyAI website stores in your browser, why, and how you can change your choice.",
-  lastUpdated: "December 27, 2026",
+  lastUpdated: "December 28, 2026",
   sections: [
     {
       id: "cookies-and-local-storage",
@@ -1087,7 +1103,7 @@ export const cookiePolicyContent = {
         "Our site saves one item, in local storage. It is necessary because it remembers your cookie choice, so we don't have to ask on every visit.",
       ],
       bullets: [
-        "Name: makeasy_cookie_consent_v1",
+        "Name: makeasy_cookie_consent_v2",
         "What it holds: whether you accepted or rejected analytics, and the date and time you chose.",
         "How long it lasts: until you clear this site's data in your browser. It has no automatic end date.",
         "Who can read it: this website, in your browser. We do not use it to identify you or follow you to other sites.",
@@ -1100,15 +1116,22 @@ export const cookiePolicyContent = {
       id: "analytics",
       heading: "Analytics",
       paragraphs: [
-        "We do not currently use any analytics or advertising cookies. The Analytics setting is off by default.",
-        "If you accept analytics, we save that choice, but no analytics tool loads today. Before we add one, we will update this policy with its name, its purpose and how long its cookies last, and ask for your choice again.",
+        "We count visits for every visitor with Vercel Web Analytics. It sets no cookies and stores nothing in your browser.",
+        "The Analytics setting is off by default. Only if you accept it, we load two tools that set cookies:",
+      ],
+      bullets: [
+        "Google Analytics (Google): cookies _ga and _ga_ followed by our ID, kept for up to 2 years. They tell repeat visits apart so we can see which pages are used, how long visitors stay and roughly where they are. Advertising features are off.",
+        "Microsoft Clarity (Microsoft): cookie _clck, kept for up to 1 year, and _clsk, kept for 1 day. They link page views into one session replay or heatmap. Microsoft may also set its own cookies, such as MUID, on its domain. Typing in our forms is masked.",
+      ],
+      closing: [
+        "We added these tools on the date at the top of this page and asked everyone for their choice again. We use no advertising cookies.",
       ],
     },
     {
       id: "managing-choices",
       heading: "Changing your choice",
       paragraphs: [
-        "You can change your choice at any time with \"Cookie settings\" in the footer or the button at the bottom of this page. Rejecting analytics does not affect how the site or the demos work.",
+        "You can change your choice at any time with \"Cookie settings\" in the footer or the button at the bottom of this page. If you turn analytics off, we stop both tools, delete their cookies on our site and reload the page. Rejecting analytics does not affect how the site or the demos work.",
         "You can also delete stored data in your browser's settings. If you do, we will ask for your choice again on your next visit.",
       ],
     },
@@ -1116,7 +1139,7 @@ export const cookiePolicyContent = {
       id: "other-services",
       heading: "Other services",
       paragraphs: [
-        "Our contact form sends your enquiry to Formspree, and our live demos are processed through Make.com. Our Privacy Policy explains what is shared with them.",
+        "Our contact form sends your enquiry to Formspree, our live demos are processed through Make.com, and visit data goes to Vercel and, if you accept analytics, to Google and Microsoft. Our Privacy Policy explains what is shared with them.",
         "Our site links to other websites, such as LinkedIn and Instagram. If you open them, their own cookie policies apply.",
       ],
     },
