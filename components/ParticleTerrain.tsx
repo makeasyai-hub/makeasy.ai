@@ -75,6 +75,8 @@ export function ParticleTerrain() {
 
       const waveWidth = Math.max(width * 1.38, 920);
       const waveDepth = 520;
+      // Sit the wave a little lower on phones so the stacked cards stay clear of it
+      const waveBase = width < 640 ? 0.63 : 0.56;
 
       // Subtle atmospheric backdrop gradient behind the wave crests
       const grad = ctx.createLinearGradient(0, 0, 0, height);
@@ -108,7 +110,7 @@ export function ParticleTerrain() {
           const scale = fov / Math.max(120, fov + rz);
 
           const px = width * 0.5 + rx * scale;
-          const py = height * 0.56 + (yWorld - camY) * scale;
+          const py = height * waveBase + (yWorld - camY) * scale;
 
           if (px < -20 || px > width + 20 || py < -20 || py > height + 20) continue;
 
@@ -178,7 +180,7 @@ export function ParticleTerrain() {
       {/* 6 Orbital Interactive Chips — Preserving original Hero Scene labels */}
       <Link
         href="/agents/linkedin"
-        className="group absolute left-[4%] top-[11%] sm:left-[6%] lg:left-[16%] sm:top-[13%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] top-[9%] sm:left-[6%] lg:left-[16%] sm:top-[12%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320]/15 text-[#ff6320] font-display font-bold text-sm flex items-center justify-center">
           in
@@ -193,7 +195,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/instagram"
-        className="group absolute right-[4%] top-[11%] sm:right-[6%] lg:right-[16%] sm:top-[13%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[9%] sm:right-[6%] lg:right-[16%] sm:top-[12%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-white/10 text-[#f2f2f2] font-display text-base flex items-center justify-center">
           ◎
@@ -208,7 +210,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/solutions"
-        className="group absolute right-[4%] top-[47%] sm:right-auto sm:left-1/2 sm:-translate-x-1/2 sm:top-[38%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[41%] sm:right-auto sm:left-1/2 sm:-translate-x-1/2 sm:top-[33%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#111111] text-[#ff6320] text-base flex items-center justify-center">
           ✳
@@ -223,7 +225,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/leads"
-        className="group absolute left-[4%] top-[29%] sm:left-1/2 sm:-translate-x-1/2 sm:top-[13%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] top-[25%] sm:left-1/2 sm:-translate-x-1/2 sm:top-[12%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320] text-[#111111] font-display font-bold text-sm flex items-center justify-center">
           P0
@@ -238,7 +240,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/support"
-        className="group absolute left-[4%] top-[47%] sm:left-[3%] lg:left-[6%] sm:top-[38%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] top-[41%] sm:left-[3%] lg:left-[6%] sm:top-[33%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320]/15 text-[#ff6320] flex items-center justify-center">
           <Headset aria-hidden="true" className="w-5 h-5" />
@@ -253,7 +255,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/voice"
-        className="group absolute right-[4%] top-[29%] sm:right-[3%] lg:right-[6%] sm:top-[38%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[25%] sm:right-[3%] lg:right-[6%] sm:top-[33%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-white/10 text-[#f2f2f2] flex items-center justify-center">
           <Phone aria-hidden="true" className="w-4 h-4" />
