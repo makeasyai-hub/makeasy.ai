@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Headset, Phone } from "lucide-react";
 
 export function ParticleTerrain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -55,7 +54,7 @@ export function ParticleTerrain() {
       const dt = Math.min((stamp - lastStamp) / 1000, 0.05) || 0.016;
       lastStamp = stamp;
 
-      const isReduced = paused || media.matches || document.hidden;
+      const isReduced = media.matches || document.hidden;
       if (!isReduced) {
         time += dt;
         pointer.x += (targetPointer.x - pointer.x) * 0.06;
@@ -143,6 +142,15 @@ export function ParticleTerrain() {
       }
     };
 
+    // Restart the loop when the tab becomes visible again or the motion setting changes
+    const restart = () => {
+      cancelAnimationFrame(rafId);
+      lastStamp = performance.now();
+      rafId = requestAnimationFrame(drawFrame);
+    };
+    document.addEventListener("visibilitychange", restart);
+    media.addEventListener("change", restart);
+
     rafId = requestAnimationFrame(drawFrame);
 
     return () => {
@@ -150,8 +158,10 @@ export function ParticleTerrain() {
       ro.disconnect();
       host.removeEventListener("pointermove", onPointerMove);
       host.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", restart);
+      media.removeEventListener("change", restart);
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div
@@ -168,7 +178,7 @@ export function ParticleTerrain() {
       {/* 6 Orbital Interactive Chips — Preserving original Hero Scene labels */}
       <Link
         href="/agents/linkedin"
-        className="group absolute left-[4%] sm:left-[10%] lg:left-[20%] top-[16%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] top-[11%] sm:left-[6%] lg:left-[16%] sm:top-[13%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320]/15 text-[#ff6320] font-display font-bold text-sm flex items-center justify-center">
           in
@@ -183,7 +193,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/instagram"
-        className="group absolute right-[4%] sm:right-[10%] lg:right-[20%] top-[28%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[11%] sm:right-[6%] lg:right-[16%] sm:top-[13%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-white/10 text-[#f2f2f2] font-display text-base flex items-center justify-center">
           ◎
@@ -198,7 +208,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/solutions"
-        className="group absolute left-[6%] sm:left-[14%] lg:left-[27%] bottom-[19%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[47%] sm:right-auto sm:left-1/2 sm:-translate-x-1/2 sm:top-[38%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white/90 text-[#111111] backdrop-blur-md border border-black/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#111111] text-[#ff6320] text-base flex items-center justify-center">
           ✳
@@ -213,7 +223,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/leads"
-        className="group absolute left-[4%] top-[37%] sm:left-1/2 sm:-translate-x-1/2 sm:top-[31%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] top-[29%] sm:left-1/2 sm:-translate-x-1/2 sm:top-[13%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320] text-[#111111] font-display font-bold text-sm flex items-center justify-center">
           P0
@@ -228,7 +238,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/support"
-        className="group absolute right-[6%] sm:right-[14%] lg:right-[27%] bottom-[19%] sm:bottom-[14%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute left-[4%] top-[47%] sm:left-[3%] lg:left-[6%] sm:top-[38%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-[#ff6320]/15 text-[#ff6320] flex items-center justify-center">
           <Headset aria-hidden="true" className="w-5 h-5" />
@@ -243,7 +253,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/voice"
-        className="group absolute right-[4%] top-[48%] sm:right-auto sm:left-1/2 sm:-translate-x-1/2 sm:top-[58%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[29%] sm:right-[3%] lg:right-[6%] sm:top-[38%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-white/10 text-[#f2f2f2] flex items-center justify-center">
           <Phone aria-hidden="true" className="w-4 h-4" />
@@ -265,19 +275,11 @@ export function ParticleTerrain() {
         <span className="hidden sm:inline">01 / AI AGENTS — MOVE CURSOR</span>
       </div>
 
-      {/* Motion Accessibility Toggle & Caption */}
-      <div className="absolute bottom-3.5 left-5 right-5 flex justify-between items-center z-20">
+      {/* Caption */}
+      <div className="absolute bottom-3.5 left-5 right-5 flex items-center z-20 pointer-events-none">
         <span className="font-mono text-[10px] tracking-[0.15em] text-[#222222]/80 bg-[#dcdcdc]/70 backdrop-blur-sm px-2.5 py-1 rounded uppercase">
           ONE IDEA. MANY POSSIBILITIES.
         </span>
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="font-mono text-[10px] tracking-[0.12em] uppercase px-3 py-1.5 rounded-full bg-[#111111]/85 text-[#f2f2f2] border border-white/15 hover:border-[#ff6320] transition-colors cursor-pointer"
-        >
-          {paused ? "▶ Enable motion" : "Ⅱ Pause motion"}
-        </button>
       </div>
 
       <p className="sr-only">
