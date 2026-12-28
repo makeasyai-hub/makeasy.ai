@@ -5,7 +5,7 @@
 export const VERCEL_WEB_ANALYTICS = process.env.NEXT_PUBLIC_VERCEL_WEB_ANALYTICS === "on";
 
 // Google Analytics 4 measurement ID, like G-ABC123XYZ9. Loads only after a visitor accepts analytics.
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-34LSWMRMN8";
 
 // Microsoft Clarity project ID, like k8abc12xyz. Loads only after a visitor accepts analytics.
 export const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "";
