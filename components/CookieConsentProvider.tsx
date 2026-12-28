@@ -133,7 +133,7 @@ export function CookieConsentProvider({
                   </div>
                   <p className="text-xs sm:text-sm text-[#d2d2d2] leading-relaxed">
                     We use essential storage to keep the site working. Analytics
-                    (Microsoft Clarity) is off by default and only loads if you
+                    (Google Analytics) is off by default and only loads if you
                     accept it. Read our{" "}
                     <Link
                       href="/cookies"
@@ -193,8 +193,8 @@ export function CookieConsentProvider({
                         Analytics cookies
                       </label>
                       <p className="text-xs text-[#9c9c9c] mt-0.5">
-                        Microsoft Clarity, to see how visitors use our pages and
-                        which countries they come from. Off by default.
+                        Google Analytics, to see which pages visitors use and
+                        roughly where they come from. Off by default.
                       </p>
                     </div>
                     <button

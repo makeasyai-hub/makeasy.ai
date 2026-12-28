@@ -807,7 +807,7 @@ export const modalCopy = {
     eyebrow: "ABOUT THIS PREVIEW",
     title: "Your information",
     primary:
-      "When you submit the contact form, your name, email, company, optional company size, selected interest, budget range and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No payment service is connected. Microsoft Clarity analytics loads only if you accept it in Cookie settings. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
+      "When you submit the contact form, your name, email, company, optional company size, selected interest, budget range and message are sent to Formspree for processing and storage, and an email notification is sent to MakeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No payment service is connected. Google Analytics loads only if you accept it in Cookie settings. For questions about your enquiry or to request deletion, email info@makeasyai.dev.",
     secondary:
       "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
   },
@@ -886,12 +886,12 @@ export const privacyPolicyContent = {
       id: "visit-data",
       heading: "Information collected when you visit",
       paragraphs: [
-        "If you accept analytics, we use Microsoft Clarity to understand how the website is used so we can improve it. We cannot see your name, email address or phone number from it, and we do not try to identify individual visitors.",
+        "If you accept analytics, we use Google Analytics to understand how the website is used so we can improve it. We cannot see your name, email address or phone number from it, and we do not try to identify individual visitors.",
       ],
       bullets: [
-        "Microsoft Clarity records the pages you view, how you reached us, your device and browser, your approximate location (country, state and city, worked out from your IP address), and how pages are used, such as clicks, scrolling and mouse movement, as session replays and heatmaps.",
-        "What you type in our forms and demos is masked and not recorded.",
-        "If you reject analytics, Clarity does not load and none of this is collected.",
+        "Google Analytics records the pages you view, how long you stay, how you reached us, your device and browser, and your approximate location (country, region and city), which Google works out from your IP address without storing the address.",
+        "Google signals and advertising features are switched off, and we do not send Google anything you type into our forms or demos.",
+        "If you reject analytics, Google Analytics does not load and none of this is collected.",
       ],
     },
     {
@@ -918,7 +918,7 @@ export const privacyPolicyContent = {
         "Formspree: Processes and stores contact form submissions and delivers enquiry notifications to our team.",
         "Make.com webhook & AI demo workflow: Processes live agent demo requests submitted on the Make Pulse, Make Spark and Make Assist pages.",
         "Hosting & delivery providers: Serve pages securely over HTTPS and maintain availability.",
-        "Microsoft Clarity (Microsoft): Measures how the site is used, only if you accept analytics.",
+        "Google Analytics (Google): Measures how the site is used, only if you accept analytics.",
       ],
     },
     {
@@ -929,7 +929,7 @@ export const privacyPolicyContent = {
       ],
       bullets: [
         "Necessary storage: Always active to remember your cookie consent choice and keep the website functioning properly.",
-        "Analytics cookies: Off by default. Microsoft Clarity loads only if you choose to accept it via the cookie banner or Cookie settings.",
+        "Analytics cookies: Off by default. Google Analytics loads only if you choose to accept it via the cookie banner or Cookie settings.",
       ],
     },
     {
@@ -1114,22 +1114,21 @@ export const cookiePolicyContent = {
       id: "analytics",
       heading: "Analytics",
       paragraphs: [
-        "The Analytics setting is off by default. Only if you accept it, we load Microsoft Clarity, which sets cookies:",
+        "The Analytics setting is off by default. Only if you accept it, we load Google Analytics, which sets two cookies:",
       ],
       bullets: [
-        "_clck, kept for up to 1 year: tells repeat visits apart.",
-        "_clsk, kept for 1 day: links page views into one session replay or heatmap.",
-        "Microsoft may also set its own cookies, such as MUID, on its domain.",
+        "_ga, kept for up to 2 years: tells repeat visits apart.",
+        "_ga_ followed by our ID, kept for up to 2 years: keeps track of the current visit.",
       ],
       closing: [
-        "Clarity shows us which pages are used, how visitors move through them and roughly where they are. Typing in our forms is masked. We added it on the date at the top of this page and asked everyone for their choice again. We use no advertising cookies.",
+        "Google Analytics shows us which pages are used, how visitors reach us and roughly where they are, down to the city. Advertising features are off. We added it on the date at the top of this page and asked everyone for their choice again. We use no advertising cookies.",
       ],
     },
     {
       id: "managing-choices",
       heading: "Changing your choice",
       paragraphs: [
-        "You can change your choice at any time with \"Cookie settings\" in the footer or the button at the bottom of this page. If you turn analytics off, we stop Clarity, delete its cookies on our site and reload the page. Rejecting analytics does not affect how the site or the demos work.",
+        "You can change your choice at any time with \"Cookie settings\" in the footer or the button at the bottom of this page. If you turn analytics off, we stop Google Analytics, delete its cookies on our site and reload the page. Rejecting analytics does not affect how the site or the demos work.",
         "You can also delete stored data in your browser's settings. If you do, we will ask for your choice again on your next visit.",
       ],
     },
@@ -1137,7 +1136,7 @@ export const cookiePolicyContent = {
       id: "other-services",
       heading: "Other services",
       paragraphs: [
-        "Our contact form sends your enquiry to Formspree, our live demos are processed through Make.com, and, if you accept analytics, usage data goes to Microsoft Clarity. Our Privacy Policy explains what is shared with them.",
+        "Our contact form sends your enquiry to Formspree, our live demos are processed through Make.com, and, if you accept analytics, usage data goes to Google Analytics. Our Privacy Policy explains what is shared with them.",
         "Our site links to other websites, such as LinkedIn and Instagram. If you open them, their own cookie policies apply.",
       ],
     },

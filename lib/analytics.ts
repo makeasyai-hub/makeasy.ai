@@ -1,5 +1,5 @@
 // Website analytics settings. These IDs are public: they show in the page source of every site that uses these tools.
-// Leave a value empty to keep that tool switched off. For now only Clarity is used; Vercel and Google Analytics stay off.
+// Leave a value empty to keep that tool switched off. For now only Google Analytics is used; Vercel and Clarity stay off.
 
 // Vercel Web Analytics: counts page views without cookies. Turn it on in the Vercel project (Analytics > Enable) before setting this to true.
 export const VERCEL_WEB_ANALYTICS = process.env.NEXT_PUBLIC_VERCEL_WEB_ANALYTICS === "on";
