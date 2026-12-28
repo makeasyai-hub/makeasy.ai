@@ -76,7 +76,7 @@ export function ParticleTerrain() {
       const waveWidth = Math.max(width * 1.38, 920);
       const waveDepth = 520;
       // Sit the wave a little lower on phones so Make Echo stays clear of it
-      const waveBase = width < 640 ? 0.64 : 0.56;
+      const waveBase = width < 640 ? 0.66 : 0.56;
 
       // Subtle atmospheric backdrop gradient behind the wave crests
       const grad = ctx.createLinearGradient(0, 0, 0, height);
@@ -255,7 +255,7 @@ export function ParticleTerrain() {
 
       <Link
         href="/agents/voice"
-        className="group absolute right-[4%] top-[44%] sm:right-[3%] sm:top-[10%] lg:right-[6%] lg:top-[36%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
+        className="group absolute right-[4%] top-[46%] sm:right-[3%] sm:top-[10%] lg:right-[6%] lg:top-[36%] z-20 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#111111]/90 text-[#f2f2f2] backdrop-blur-md border border-white/15 shadow-lg hover:border-[#ff6320] hover:-translate-y-1 transition-all duration-300"
       >
         <span className="w-8 h-8 rounded-lg bg-white/10 text-[#f2f2f2] flex items-center justify-center">
           <Phone aria-hidden="true" className="w-4 h-4" />
