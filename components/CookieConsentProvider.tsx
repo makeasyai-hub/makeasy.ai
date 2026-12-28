@@ -109,7 +109,7 @@ export function CookieConsentProvider({
     <CookieConsentContext.Provider value={{ preferences, reopenBanner }}>
       {children}
 
-      {/* Google Analytics and Clarity load only when preferences?.analytics === true */}
+      {/* Consent-based analytics load only when preferences?.analytics === true */}
       <SiteAnalytics analyticsAccepted={preferences?.analytics === true} />
 
       <AnimatePresence>
@@ -132,10 +132,9 @@ export function CookieConsentProvider({
                     COOKIE PREFERENCES
                   </div>
                   <p className="text-xs sm:text-sm text-[#d2d2d2] leading-relaxed">
-                    We use essential storage to keep the site working and count
-                    visits without cookies. Google Analytics and Microsoft
-                    Clarity are off by default and only load if you accept
-                    them. Read our{" "}
+                    We use essential storage to keep the site working. Analytics
+                    (Microsoft Clarity) is off by default and only loads if you
+                    accept it. Read our{" "}
                     <Link
                       href="/cookies"
                       className="text-[#ff6320] underline underline-offset-4 hover:text-white"
@@ -194,9 +193,8 @@ export function CookieConsentProvider({
                         Analytics cookies
                       </label>
                       <p className="text-xs text-[#9c9c9c] mt-0.5">
-                        Google Analytics and Microsoft Clarity, to see which
-                        pages help visitors and where they come from. Off by
-                        default.
+                        Microsoft Clarity, to see how visitors use our pages and
+                        which countries they come from. Off by default.
                       </p>
                     </div>
                     <button
