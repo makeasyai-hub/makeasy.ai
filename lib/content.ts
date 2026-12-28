@@ -858,7 +858,7 @@ export const privacyPolicyContent = {
   title: "Privacy Policy",
   summary:
     "How makeasyAI collects, uses, stores, and protects information when you visit our website, try our agent demos, or contact our team.",
-  lastUpdated: "December 28, 2026",
+  lastUpdated: "December 29, 2026",
   sections: [
     {
       id: "who-we-are",
@@ -1085,7 +1085,7 @@ export const cookiePolicyContent = {
   title: "Cookie Policy",
   summary:
     "What the makeasyAI website stores in your browser, why, and how you can change your choice.",
-  lastUpdated: "December 28, 2026",
+  lastUpdated: "December 29, 2026",
   sections: [
     {
       id: "cookies-and-local-storage",
