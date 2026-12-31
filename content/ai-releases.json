@@ -1,5 +1,33 @@
 [
   {
+    "slug": "ai-news-google-gemini-helium-agent-2026-12-31",
+    "addedOn": "2026-12-31",
+    "category": "AI NEWS",
+    "title": "Google adds Gemini Helium, a business agent and a security model",
+    "intro": "Google's December 2026 AI roundup, published on 29 December, lists new Gemini models and a cross-app agent that is expanding to businesses. Several of the releases target cost, speed and security, which are the areas most businesses weigh when choosing an AI tool.",
+    "image": "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=80&fit=crop&auto=format",
+    "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+    "dailyGuide": false,
+    "body": [
+      {
+        "heading": "What does Gemini Helium change for cost?",
+        "text": "Google says Gemini Helium matches the top intelligence score of Gemini Hydrogen while using over 40% fewer output tokens. It is rolling out across the Gemini API, AI Studio, Gemini for business and the Gemini app. Fewer output tokens can mean lower running costs for teams that pay per token."
+      },
+      {
+        "heading": "Is there a Gemini agent for businesses?",
+        "text": "Google describes a new Gemini agent that handles everyday tasks across apps and the web from one conversation, and says it is expanding the agent for work globally on web and mobile. The announcement does not set out pricing or admin controls. Businesses should check these details before using it with company data."
+      },
+      {
+        "heading": "What is new for security and decision tasks?",
+        "text": "Gemini Titanium is described as a frontier cybersecurity model, rolling out to approved partners through a new tier called Fairwind Beacon. Gemini Decision 2 returns probability scores for yes/no and multiple-choice questions, priced at $0.10 per million input tokens with no output-token fees. The scored output could suit triage and classification work."
+      },
+      {
+        "heading": "What else was announced?",
+        "text": "The roundup also covers speech-to-text models supporting 88 languages for live streaming and 93 for recorded audio, and a Gemini Live upgrade in more than 70 languages. Google also lists Nano Banana 3 for image editing and Lyria 4 for music. Most items are rolling out in stages, so availability will vary by account and region."
+      }
+    ]
+  },
+  {
     "slug": "daily-ai-guide-2026-12-30",
     "title": "Where to put approvals in an AI workflow — onboarding",
     "intro": "Decide which actions can run automatically and which need a person to confirm. The guide explains how to apply that advice to a new starter asking for a policy that is not in the approved handbook, and what to check before trusting the result.",
