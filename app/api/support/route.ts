@@ -3,10 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { buildContent, checkDecision, findBusiness, MAX_MESSAGE, readContact, readTicket, readTurns } from '../../../lib/support/agent';
 import { callMakeAssist, makeAssistKey } from '../../../lib/support/make-assist';
 import { createLimiter } from '../../../lib/support/visitor-limit';
+import { looksLikeBot, visitorOf } from '../../../lib/security/bot-guard';
 
 const mayAsk = createLimiter(20);
 const mayOpenTicket = createLimiter(4);
 const fail = (message: string, status: number) => NextResponse.json({ ok: false, message }, { status });
+// Typing a name and an email takes longer than this, even with autofill.
+const MIN_TICKET_MS = 1500;
 const LIMIT = 'You have reached today’s limit for this free demo. Talk to us to see it with your own business.';
 
 export async function POST(req: NextRequest) {
@@ -21,7 +24,7 @@ export async function POST(req: NextRequest) {
   } catch {
     return fail('That request could not be read.', 400);
   }
-  const visitor = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  const visitor = visitorOf(req.headers.get('x-forwarded-for'));
   try {
     if (body.action === 'ask') return await ask(body, visitor);
     if (body.action === 'ticket') return await openTicket(body, visitor);
@@ -48,6 +51,7 @@ async function ask(body: Record<string, unknown>, visitor: string) {
 }
 
 async function openTicket(body: Record<string, unknown>, visitor: string) {
+  if (looksLikeBot(body, MIN_TICKET_MS)) return fail('Please try again.', 400);
   const contact = readContact(body);
   if (!contact) return fail('Please enter your name and a valid email address.', 400);
   if (!mayOpenTicket(visitor)) return fail(LIMIT, 429);

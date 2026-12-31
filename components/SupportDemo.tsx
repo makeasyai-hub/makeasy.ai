@@ -4,6 +4,8 @@ import { Headset } from 'lucide-react';
 import samples from '../content/support/samples.json';
 import { SectionHeading } from './GridMarkers';
 import { MagneticButton } from './MagneticButton';
+import { BotTrap, trapValue } from './BotTrap';
+import { TIME_FIELD, TRAP_FIELD } from '../lib/security/bot-guard';
 
 type Source = { source: string; title: string; text: string };
 type Draft = { subject: string; category: string; priority: string; summary: string };
@@ -44,6 +46,7 @@ export function SupportDemo() {
   const [error, setError] = useState('');
   const log = useRef<HTMLDivElement>(null);
   const chat = useRef(0);
+  const draftShownAt = useRef(0);
 
   const sample = samples.find((s) => s.id === business);
   const replies = messages.filter((m) => m.role === 'agent');
@@ -54,6 +57,7 @@ export function SupportDemo() {
   const average = times.length ? `${(times.reduce((sum, t) => sum + t, 0) / times.length).toFixed(1)} s` : '–';
 
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [messages, busy, draft]);
+  useEffect(() => { if (draft) draftShownAt.current = Date.now(); }, [draft]);
 
   function restart() {
     chat.current += 1;
@@ -81,13 +85,15 @@ export function SupportDemo() {
     setDraft(data.ticket);
   }
 
-  async function openTicket(e: React.FormEvent) {
+  async function openTicket(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!draft || busy) return;
+    const trap = trapValue(e.currentTarget);
     const current = chat.current;
     setBusy('ticket'); setError('');
     const lastQuestion = messages.filter((m) => m.role === 'customer').at(-1)?.text;
-    const data = await post({ action: 'ticket', business, ticket: draft, question: lastQuestion, name: contact.name, email: contact.email, contactOk: contact.ok });
+    const data = await post({ action: 'ticket', business, ticket: draft, question: lastQuestion, name: contact.name, email: contact.email, contactOk: contact.ok,
+      [TRAP_FIELD]: trap, [TIME_FIELD]: Date.now() - draftShownAt.current });
     if (chat.current !== current) return;
     setBusy('');
     if (!data.ok) { setError(data.message ?? 'The ticket was not saved. Please try again.'); return; }
@@ -125,7 +131,8 @@ export function SupportDemo() {
             {messages.map((m, i) => <div key={i} className={m.role === 'agent' ? AGENT_BUBBLE : `${BUBBLE} self-end rounded-br-sm bg-[#ff6320] text-[#111111]`}>{m.text}
               {m.action && <small data-decision={m.action} className={`block mt-2 text-xs ${LABEL_COLOR[m.action]}`}>{LABELS[m.action]} · {m.seconds?.toFixed(1)} s</small>}</div>)}
             {busy === 'ask' && <p className={`${AGENT_BUBBLE} text-[#a6a6a6]`}>Checking the approved information…</p>}
-            {draft && <form onSubmit={openTicket} data-ticket-form className="rounded-xl border border-[#ff6320]/50 p-4 sm:p-5 space-y-3.5 text-sm text-[#e0e0e0]">
+            {draft && <form onSubmit={openTicket} data-ticket-form className="relative rounded-xl border border-[#ff6320]/50 p-4 sm:p-5 space-y-3.5 text-sm text-[#e0e0e0]">
+              <BotTrap />
               <b className="block font-display text-base text-[#f2f2f2]">Open a ticket for a person</b>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="block space-y-1.5"><span>Your name</span><input required maxLength={100} autoComplete="name" className={FIELD} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} /></label>

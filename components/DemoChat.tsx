@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { TIME_FIELD, TRAP_FIELD } from "@/lib/security/bot-guard";
+import { BotTrap, trapValue } from "./BotTrap";
 import { SectionHeading } from "./GridMarkers";
 import { MagneticButton } from "./MagneticButton";
 
@@ -39,10 +41,16 @@ export function DemoChat({ agentId }: { agentId: string }) {
   const [remaining, setRemaining] = useState<number | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
   const sending = useRef(false);
+  const shownAt = useRef(0);
 
-  async function run(e: React.FormEvent) {
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+
+  async function run(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (sending.current) return;
+    const trap = trapValue(e.currentTarget);
     sending.current = true;
     setStep("loading");
 
@@ -57,6 +65,8 @@ export function DemoChat({ agentId }: { agentId: string }) {
           topic,
           tone: tone || undefined,
           page: "agents/" + agentId,
+          [TRAP_FIELD]: trap,
+          [TIME_FIELD]: Date.now() - shownAt.current,
         }),
         signal: AbortSignal.timeout(70000),
       });
@@ -265,8 +275,9 @@ export function DemoChat({ agentId }: { agentId: string }) {
             data-clarity-mask="true"
             onSubmit={run}
             aria-busy={step === "loading"}
-            className="space-y-5"
+            className="relative space-y-5"
           >
+            <BotTrap />
             <label className="block space-y-2">
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
                 What should the post be about? *
