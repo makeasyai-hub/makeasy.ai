@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { UpdatesView } from "@/components/UpdatesView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/updates", {
   title: "AI News & Updates",
   description:
     "AI news, release notes, industry trends, and practical implementation guides from makeasyAI.",
-};
+});
 
 export default function UpdatesPage() {
   return (

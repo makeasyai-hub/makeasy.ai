@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { Suspense } from "react";
 import { ContactView } from "@/components/ContactView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/contact", {
   title: "Contact Makeasy AI",
   description:
     "Tell makeasyAI about your workflow challenge or agent interest. We reply within 1–2 business days.",
-};
+});
 
 export default function ContactPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ShieldCheck, Lock, Ban, UserCheck, Trash2 } from "lucide-react";
 import { trustSecurityItems } from "@/lib/content";
@@ -6,11 +7,11 @@ import { PageIntro, SectionHeading } from "@/components/GridMarkers";
 import { MagneticButton } from "@/components/MagneticButton";
 import { CTASection } from "@/components/CTASection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/trust", {
   title: "Trust & Security",
   description:
     "How makeasyAI approaches access controls, encryption, human approvals, and client data handling.",
-};
+});
 
 const iconMap = {
   access: ShieldCheck,

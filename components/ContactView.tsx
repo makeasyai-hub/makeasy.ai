@@ -60,6 +60,12 @@ export function ContactView() {
       }
 
       setStatus("success");
+      // Count the enquiry as a lead in Google Analytics (only runs if the visitor accepted analytics).
+      window.gtag?.("event", "generate_lead", {
+        form_name: "contact",
+        interest: String(data.get("interest") || selectedInterest || ""),
+        currency,
+      });
       form.reset();
       setSubject("");
       setCurrency("INR");
