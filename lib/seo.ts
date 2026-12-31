@@ -3,6 +3,15 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.makeasyai.dev";
 export const SITE_NAME = "MakeasyAI";
 
+// Served from app/opengraph-image.png. Set explicitly because a page's own
+// openGraph settings replace the root layout's, image included.
+export const SHARE_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Makeasy AI: ready-built AI agents and custom AI solutions",
+};
+
 type PageMeta = Metadata & {
   title?: Metadata["title"];
   description?: string | null;
@@ -33,12 +42,14 @@ export function withSeo(path: string, meta: PageMeta): Metadata {
       url: path,
       title,
       description,
+      images: [SHARE_IMAGE],
       ...meta.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [SHARE_IMAGE.url],
       ...meta.twitter,
     },
   };
