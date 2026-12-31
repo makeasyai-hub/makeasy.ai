@@ -86,21 +86,21 @@ export const agents: Agent[] = [
     description:
       "Discover our team-built Instagram agent and discuss the setup your business needs.",
     sample: [
-      "Receive a sample enquiry",
-      "Check approved business information",
-      "Draft a reply or hand over to a person",
+      "Start from an approved topic",
+      "Draft carousels, captions and Reel scripts",
+      "Approve each post before it goes live",
     ],
     stepDetails: [
-      "Identify the customer's request and the information needed.",
-      "Use a controlled source of product or policy information.",
-      "Define when clarification or human involvement is needed.",
+      "Share your products, offers and tone once. Each post starts from a topic your team has agreed.",
+      "It writes the slides, caption and hashtags, and prepares short video scripts in your brand's style.",
+      "You see a preview of every post first. Nothing is published until an authorized person approves it.",
     ],
     heroDescription:
       "Try the live agent below — enter a topic and get a real Instagram carousel sample in seconds. Then talk to the team about deployment for your business.",
     workflowHeading: {
       label: "A WORKFLOW TO DISCUSS",
-      title: "From an incoming question",
-      accent: "to a clearer next step.",
+      title: "From an approved topic",
+      accent: "to a post you have signed off.",
     },
     inputPlaceholder: "e.g. New product launch for a skincare brand",
     ctaLabel: "Generate Instagram carousel sample",
